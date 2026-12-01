@@ -1,0 +1,32 @@
+cff-version: 0.9.0
+title: "derecho-pl: Polski hub kuratorski Agent Skills dla prawa"
+message: "Jezeli korzystasz z tego hubu w badaniach lub publikacjach, prosimy o cytowanie wedlug zalaczonych metadanych."
+repository-code: "https://github.com/elconcept/derecho-pl"
+url: "https://github.com/elconcept/derecho-pl"
+abstract: >
+  Polski hub kuratorski umiejetnosci Agent Skills (Anthropic open standard)
+  dla praktyki prawa polskiego. Pakiet porzadkuje workflow warstw weryfikacji
+  outputu LLM dla pisma prawnego w jeden lancuch (intake, router, grounding,
+  adversarial, fidelity, audit-bundle), doklada redline DOCX z natywnymi 
+  Word Track Changes, orzecznictwo PL/UE (SAOS, EUR-Lex SPARQL) niesione 
+  niezaleznie od tego hubu, konwersje dokumentow (model-document-converter)
+  oraz narzedzia jakosci tekstu polskiego (humanizer, recenzent).
+  Vendor-agnostic (Claude Code/Cowork/Code, OpenAI Codex CLI, Gemini CLI,
+  Manus, Mistral Vibe).
+keywords:
+  - polskie prawo
+  - legal AI
+  - agent skills
+  - claude code
+  - codex
+  - LegalTech
+  - vendor-agnostic
+license: MIT
+version: "2026.12.01"
+date-released: "2026-12-01"
+preferred-citation:
+  type: software
+  title: "derecho-pl: Polski hub kuratorski Agent Skills dla prawa"
+  year: 2026
+  url: "https://github.com/elconcept/derecho-pl"
+  version: "2026.12.01"
