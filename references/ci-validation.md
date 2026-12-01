@@ -16,3 +16,7 @@ Workflow `.github/workflows/regression.yml` jest uruchamiany bez filtrowania śc
 Test jest deterministyczny i nie wymaga sekretów. Obejmuje kompletną **mechaniczną** ścieżkę od PDF do weryfikatora. Nie jest testem niezależnej inferencji MODEL, automatycznego wyzwalania skilli w ChatGPT, autoryzacji MCP ani faktycznego zapisu na Drive. Te elementy wymagają osobnego środowiska hosta z uprawnieniami i zatwierdzonego zestawu ewaluacyjnego. Nie deklaruj ich jako PASS na podstawie tego CI.
 
 Testy są przechowywane przy skillach; workflow uruchamia je w ich rzeczywistych lokalizacjach, bez kopiowania implementacji. Nie wyłączamy testów po niepowodzeniu innego zestawu (z wyjątkiem braku środowiska). Raporty JUnit są artefaktami CI. Dokumentacja formatu pluginu to wzorzec do rozwoju, a nie automatyczna redakcja metodologii.
+
+### Font CI
+
+Runner pobiera `fonts-dejavu-core_2.37-8_all.deb` z oficjalnego repozytorium Debiana; niezmieniony helper `prepare_font.py --source ... --install` wymaga oryginalnego przypiętego SHA-256. Font nie jest publikowany w repozytorium ani jako artefakt CI.

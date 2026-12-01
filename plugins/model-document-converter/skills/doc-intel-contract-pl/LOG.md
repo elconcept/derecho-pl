@@ -18,3 +18,7 @@ Historia ingerencji w skill (append-only). Nie jest logiem przetworzenia konkret
 ## 2026-12-01 — CI / regresja
 
 - Dodano zewnętrzny test E2E test_grounding_e2e.py oraz uruchamianie oryginalnych testów kontraktu, PDF, podpisów i pakowania w GitHub Actions. E2E wykorzystuje syntetyczny PDF i znany odczyt fixture; nie deklaruje inferencji MODEL ani dostawy Drive. Wyniki wykonania CI są w GitHub Actions, a zakres w `references/ci-validation.md` w korzeniu repozytorium.
+
+## 2026-12-01 — korekta środowiska CI
+
+- Pierwszy przebieg Actions 46756611514: Ubuntu dostarczyło font o innym SHA-256; przygotowanie Dokumentów zostało poprawnie zablokowane. CI pobiera dokładny pakiet Debian fonts-dejavu-core 2.37-8 z oficjalnego repozytorium i nadal używa niezmienionego prepare_font.py do weryfikacji SHA-256. Nie dodano fontu do repozytorium, nie zmieniono skilla ani kontroli QA.

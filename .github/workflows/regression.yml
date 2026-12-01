@@ -49,10 +49,11 @@ jobs:
       - name: Install existing project dependencies and verified font
         id: deps
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          # Use the original Debian font build, not Ubuntu's different byte representation.
+          curl --fail --silent --show-error --location --retry 3 https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-8_all.deb --output "$RUNNER_TEMP/dejavu.deb"
+          dpkg-deb --extract "$RUNNER_TEMP/dejavu.deb" "$RUNNER_TEMP/dejavu"
           python -m pip install -r plugins/model-document-converter/skills/doc-intel-contract-pl/requirements.txt -r plugins/model-document-converter/skills/doc-intel-contract-pl/requirements-signatures.txt "PyMuPDF==1.26.6" pytest==8.4.2 PyYAML==6.0.2
-          python plugins/model-document-converter/skills/doc-intel-contract-pl/scripts/prepare_font.py --install
+          python plugins/model-document-converter/skills/doc-intel-contract-pl/scripts/prepare_font.py --source "$RUNNER_TEMP/dejavu/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" --install
           python -m pip freeze
           mkdir -p test-results
       - name: Original document contract regressions
