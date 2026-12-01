@@ -1,0 +1,29 @@
+{
+  "interface": {
+    "capabilities": [
+      "Ocena wystarczalności wejścia",
+      "Identyfikacja luk i premis prawnych",
+      "Pytania uzupełniające",
+      "Szkielet karty zlecenia"
+    ],
+    "category": "Legal",
+    "composerIcon": "./assets/icon.svg",
+    "defaultPrompt": [
+      "Oceń wystarczalność mojego zlecenia prawnego przed rozpoczęciem analizy.",
+      "Wskaż luki i twierdzenia prawne wymagające weryfikacji oraz przygotuj pytania uzupełniające."
+    ],
+    "developerName": "Tomek Kaczmarczyk",
+    "displayName": "Fundament weryfikacyjny",
+    "logo": "./assets/logo-light.svg",
+    "longDescription": "Metodologiczny fundament kontroli jakości pracy prawnej. Pierwszy skill ocenia kompletność zlecenia, identyfikuje luki, oddziela twierdzenia prawne od faktów, formułuje pytania i przygotowuje kartę zlecenia. Nie zastępuje analizy prawa ani weryfikacji w źródłach. Nie zawiera własnych konektorów MCP.",
+    "shortDescription": "Weryfikacja wejścia prawnego"
+  },
+  "name": "fundament-weryfikacyjny",
+  "version": "0.1.4",
+  "description": "Kontrola wystarczalności wejścia i fundament weryfikacyjny pracy prawnej w ChatGPT.",
+  "author": {
+    "name": "Tomek Kaczmarczyk"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

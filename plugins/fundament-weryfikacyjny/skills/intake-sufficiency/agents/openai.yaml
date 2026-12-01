@@ -1,0 +1,8 @@
+interface:
+  display_name: "Ocena wystarczalności wejścia"
+  short_description: "Sprawdź kompletność zlecenia prawnego"
+  default_prompt: "Oceń kompletność mojego zlecenia prawnego, wyodrębnij premisy prawne do weryfikacji i wskaż brakujące dane."
+policy:
+  products:
+    - CHAT
+  allow_implicit_invocation: true

@@ -14,6 +14,7 @@ Raporty niezależne są w [katalogu audyt](audyt/), w tym [audyt MODEL Konwerter
 |---|---|---|
 | [Dokumenty](plugins/model-document-converter) | 0.3.0 | PDF i obrazy → searchable PDF, zwarty MD, kontrakt Document Intelligence 1.2.0, LOG, raw |
 | [Zawiadomienie o przestępstwie](plugins/zawiadomienie-o-przestepstwie) | 1.0.0 | Relacja pokrzywdzonego i zawiadomienie; jeden samodzielny skill, relacje w repo `elconcept/legal` |
+| [Fundament weryfikacyjny](plugins/fundament-weryfikacyjny) | 0.1.4 | Ocena kompletności wejścia i mechaniczna weryfikacja cytowań |
 
 ## Import do ChatGPT
 
@@ -30,6 +31,7 @@ Po imporcie udostępnij plugin i połącz Google Drive. [Dokumentacja OpenAI](ht
 codex plugin marketplace add elconcept/derecho-pl --ref main
 codex plugin add model-document-converter@derecho-pl
 codex plugin add zawiadomienie-o-przestepstwie@derecho-pl
+codex plugin add fundament-weryfikacyjny@derecho-pl
 ```
 
 ## Uruchomienie i testy konwertera
@@ -56,6 +58,8 @@ python -I -m unittest discover -s tests -v
 ```
 
 ## Dodawanie kolejnych pluginów
+
+Wzorzec organizacyjny: [Format plugina funkcyjnego](references/format-pluginu-funkcyjnego.md).
 
 Dodaj katalog plugins/<nazwa>, jego plugin.json oraz wpis w .agents/plugins/marketplace.json. Nazwa katalogowa i nazwa manifestu muszą być zgodne. Nie umieszczaj danych pacjentów, dokumentacji spraw ani sekretów w repozytorium.
 

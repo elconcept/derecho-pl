@@ -27,6 +27,18 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Legal"
+    },
+    {
+      "name": "fundament-weryfikacyjny",
+      "source": {
+        "source": "local",
+        "path": "./plugins/fundament-weryfikacyjny"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Legal"
     }
   ]
 }
