@@ -14,3 +14,7 @@ Historia ingerencji w skill (append-only). Nie jest logiem przetworzenia konkret
 - R08: niniejszy LOG rejestruje ingerencje, kolejne wpisy tylko inkrementalnie. Metodyka: kazda kolejna propozycja zmiany ma numer, bylo/jest/uzasadnienie/wplyw; zmieniac wylacznie zaakceptowane pozycje.
 - R03/R07: test wspolnego kontraktu normalizacji w oryginalnym `citation-grounding` (Node.js, NORMALIZACJA_CASES wskazuje przywrocony plik) przeszedl 95/95. Kod groundingu pozostaje bez zmian.
 - R09: manifesty 0.3.0; zachowano identyfikator pluginu model-document-converter dla istniejacego importu. Zmieniono sciezki testow i release.py do jedynego skilla doc-intel-contract-pl, opis w README, sprawdzanie JSON w tescie stage/seal (kontrakt, SHA256, cytat, wykrycie zmiany po zatwierdzeniu). Testy integracji assemblera dodane, nieuruchomione w lokalnym kontenerze z powodu braku klonu GitHub. Nie deklarujemy pelnego E2E ani synchronizacji marketplace.
+
+## 2026-12-01 — CI / regresja
+
+- Dodano zewnętrzny test E2E test_grounding_e2e.py oraz uruchamianie oryginalnych testów kontraktu, PDF, podpisów i pakowania w GitHub Actions. E2E wykorzystuje syntetyczny PDF i znany odczyt fixture; nie deklaruje inferencji MODEL ani dostawy Drive. Wyniki wykonania CI są w GitHub Actions, a zakres w `references/ci-validation.md` w korzeniu repozytorium.

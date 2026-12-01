@@ -1,0 +1,107 @@
+name: Regression and E2E
+
+on:
+  push:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  marketplace:
+    name: Marketplace and skill contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install PyYAML==6.0.2
+      - run: node scripts/check-marketplace.mjs
+      - run: python scripts/check-skills.py
+
+  documents:
+    name: Dokumenty - contract, PDF, E2E and package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install existing project dependencies and verified font
+        id: deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          python -m pip install -r plugins/model-document-converter/skills/doc-intel-contract-pl/requirements.txt -r plugins/model-document-converter/skills/doc-intel-contract-pl/requirements-signatures.txt "PyMuPDF==1.26.6" pytest==8.4.2 PyYAML==6.0.2
+          python plugins/model-document-converter/skills/doc-intel-contract-pl/scripts/prepare_font.py --install
+          python -m pip freeze
+          mkdir -p test-results
+      - name: Original document contract regressions
+        if: always() && steps.deps.outcome == 'success'
+        run: python -m pytest -ra plugins/model-document-converter/skills/doc-intel-contract-pl/tests --junitxml=test-results/document-contract.xml
+      - name: PDF geometry, OCR-layer integrity, signatures and bundle regressions
+        if: always() && steps.deps.outcome == 'success'
+        run: python -m pytest -ra plugins/model-document-converter/tests --ignore=plugins/model-document-converter/tests/test_grounding_e2e.py --junitxml=test-results/pdf.xml
+      - name: E2E - real image-only PDF to sealed bundle to citation-grounding
+        if: always() && steps.deps.outcome == 'success'
+        run: python -m pytest -ra plugins/model-document-converter/tests/test_grounding_e2e.py --junitxml=test-results/e2e.xml
+      - name: Release preflight and ZIP
+        if: always() && steps.deps.outcome == 'success'
+        run: python plugins/model-document-converter/tools/release.py plugins/model-document-converter --zip "$RUNNER_TEMP/document-plugin.zip"
+      - name: Publish test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: document-test-reports
+          path: test-results/*.xml
+          if-no-files-found: warn
+
+  grounding:
+    name: Citation-grounding - shared normalization and regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run original grounding harness with producer's normalization contract
+        run: |
+          export NORMALIZACJA_CASES="$GITHUB_WORKSPACE/plugins/model-document-converter/skills/doc-intel-contract-pl/contract/normalizacja.cases.json"
+          test -s "$NORMALIZACJA_CASES"
+          node plugins/fundament-weryfikacyjny/skills/citation-grounding/scripts/test-grounding.mjs
+
+  notification:
+    name: Zawiadomienie - independent skill regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -I -m unittest discover -s tests -v
+        working-directory: plugins/zawiadomienie-o-przestepstwie

@@ -77,3 +77,7 @@
 ## 2026-12-01 — publikacja w elconcept/derecho-pl
 
 - Źródło: wydanie Fundament weryfikacyjny 0.1.4. Przeniesiono skill z zasobami do marketplace GitHub. Nie zmieniono SKILL.md, skryptów ani metodologii. Zachowano historię i backupy. Publiczne manifesty pluginu zachowują nazwę autora; pominięto prywatny adres kontaktowy. Wspólny wzorzec organizacyjny znajduje się w references/format-pluginu-funkcyjnego.md.
+
+## 2026-12-01 — CI / regresja
+
+- Dodano automatyczną walidację frontmatter, nazwy katalogu, limitu description, wierszy i obecności LOG.md. Nie zmieniono SKILL.md ani rubryki. Walidacja strukturalna nie jest ewaluacją zachowania LLM. Wyniki wykonania CI są w GitHub Actions, a zakres w `references/ci-validation.md` w korzeniu repozytorium.

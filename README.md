@@ -57,6 +57,10 @@ Testy regresyjne pilnują samodzielności skilla (brak odwołań do `shared/`, i
 python -I -m unittest discover -s tests -v
 ```
 
+## CI — regresja i E2E
+
+[GitHub Actions](https://github.com/elconcept/derecho-pl/actions/workflows/regression.yml) uruchamia wszystkie istniejące zestawy testów po każdym pushu i w pull requestach, w tym test od syntetycznego skanu do finalnego ZIP i rzeczywistego citation-grounding. [Zakres i ograniczenia walidacji](references/ci-validation.md).
+
 ## Dodawanie kolejnych pluginów
 
 Wzorzec organizacyjny: [Format plugina funkcyjnego](references/format-pluginu-funkcyjnego.md).
