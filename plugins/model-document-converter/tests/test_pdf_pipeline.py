@@ -26,7 +26,7 @@ from pdf_fixtures import (
 
 
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = PLUGIN_ROOT / 'skills' / 'model-ocr' / 'scripts' / 'pdf_pipeline.py'
+SCRIPT = PLUGIN_ROOT / 'skills' / 'doc-intel-contract-pl' / 'scripts' / 'pdf_pipeline.py'
 SPEC = importlib.util.spec_from_file_location('tested_pdf_pipeline', SCRIPT)
 PIPELINE = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = PIPELINE

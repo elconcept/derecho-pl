@@ -12,7 +12,7 @@ Raporty niezależne są w [katalogu audyt](audyt/), w tym [audyt MODEL Konwerter
 
 | Plugin | Wersja | Opis |
 |---|---|---|
-| [Dokumenty](plugins/model-document-converter) | 0.2.0 | PDF i obrazy → searchable PDF, zwarty MD, JSON z bbox, LOG, raw |
+| [Dokumenty](plugins/model-document-converter) | 0.3.0 | PDF i obrazy → searchable PDF, zwarty MD, kontrakt Document Intelligence 1.2.0, LOG, raw |
 | [Zawiadomienie o przestępstwie](plugins/zawiadomienie-o-przestepstwie) | 1.0.0 | Relacja pokrzywdzonego i zawiadomienie; jeden samodzielny skill, relacje w repo `elconcept/legal` |
 
 ## Import do ChatGPT
@@ -37,14 +37,15 @@ codex plugin add zawiadomienie-o-przestepstwie@derecho-pl
 W dystrybucji GitHub font Unicode jest zależnością systemową. Z katalogu pluginu:
 
 ```sh
-python -m pip install -r skills/model-ocr/requirements.txt
-python skills/model-ocr/scripts/prepare_font.py --install
+python -m pip install -r skills/doc-intel-contract-pl/requirements.txt
+python skills/doc-intel-contract-pl/scripts/prepare_font.py --install
 python -m unittest discover -s tests -v
+python -m pytest -q skills/doc-intel-contract-pl/tests
 ```
 
 Helper sprawdza przypięty SHA-256 fontu i odmawia zastąpienia go niezweryfikowanym zasobem. Do uruchomienia konwersji można także przekazać zweryfikowaną ścieżkę przez --font.
 
-Dokumentacja: [kontrakt skilla](plugins/model-document-converter/skills/model-ocr/SKILL.md), [poprawki audytu](plugins/model-document-converter/docs/AUDIT_REMEDIATION.md), [licencje komponentów](plugins/model-document-converter/THIRD_PARTY_NOTICES.md).
+Dokumentacja: [kontrakt skilla](plugins/model-document-converter/skills/doc-intel-contract-pl/SKILL.md), [poprawki audytu](plugins/model-document-converter/docs/AUDIT_REMEDIATION.md), [licencje komponentów](plugins/model-document-converter/THIRD_PARTY_NOTICES.md).
 
 ## Testy zawiadomienia o przestępstwie
 

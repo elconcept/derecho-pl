@@ -11,7 +11,7 @@ import zipfile
 from functools import lru_cache
 
 sys.dont_write_bytecode = True
-SCRIPTS = Path(__file__).resolve().parents[1]/"skills/model-ocr/scripts"
+SCRIPTS = Path(__file__).resolve().parents[1]/"skills/doc-intel-contract-pl/scripts"
 sys.path.insert(0,str(SCRIPTS))
 import assemble_bundle as bundle
 import check_signatures
@@ -181,6 +181,24 @@ class ContentTests(unittest.TestCase):
                 self.assertEqual(set(archive.namelist()),{"test_searchable.pdf","test.md","test.json","LOG.md","raw/test.pdf"})
                 self.assertEqual(hashlib.sha256(archive.read("raw/test.pdf")).hexdigest(),digest)
                 self.assertNotIn("tel. 000",archive.read("test.md").decode())
+                public=json.loads(archive.read("test.json"))
+                self.assertEqual(public["contract_version"],"1.2.0")
+                self.assertEqual(public["doc_id"],digest)
+                self.assertEqual(public["source"]["engine"],"model-json")
+                self.assertEqual([b["text"] for b in public["blocks"]],
+                                 [b["text"] for b in doc["pages"][0]["blocks"]])
+                self.assertTrue(all(b["confidence"] is None for b in public["blocks"]))
+                import grounding_bridge
+                task=grounding_bridge.build_task(public,["Data wydruku: 2024-04-19 09:07"])
+                self.assertEqual(task["items"][0]["anchor_resolved"]["page"],1)
+            published_path=target/"test.json"
+            original_json=published_path.read_bytes()
+            modified=json.loads(original_json)
+            modified["blocks"][0]["text"]="changed"
+            published_path.write_text(json.dumps(modified),encoding="utf-8")
+            with self.assertRaisesRegex(bundle.BundleError,"JSON changed after approval"):
+                bundle.seal(target,source,source,paths["document"],paths["review"],paths["plan"],tmp/"tampered.zip")
+            published_path.write_bytes(original_json)
             (target/"intermediate.png").write_bytes(b"bad")
             with self.assertRaises(bundle.BundleError):
                 bundle.seal(target,source,source,paths["document"],paths["review"],paths["plan"],tmp/"bad.zip")

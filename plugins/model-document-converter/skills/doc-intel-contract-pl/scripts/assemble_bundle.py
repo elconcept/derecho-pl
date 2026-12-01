@@ -26,7 +26,7 @@ PROTECTED_TYPES = {"signature", "signature_field", "stamp", "handwriting", "tabl
 SAFE_ROLES = {"facility_contact", "survey_invitation", "facility_administration", "routine_media_instructions"}
 FURNITURE_TYPES = {"header", "footer", "logo"}
 VISUAL_TYPES = {"signature", "signature_field", "stamp", "handwriting", "figure", "logo"}
-CONTENT_CONTRACT = "model-document-2"
+CONTENT_CONTRACT = "doc-intel-contract-1.2.0"
 PROTECTED_ROLES = {
     "department", "encounter_time", "creation_time", "print_time", "export_time",
     "signature_time", "author", "signatory", "professional_id", "patient_id",
@@ -414,6 +414,7 @@ def log_core(directory, document, review, plan, checks):
             artifacts[path.relative_to(directory).as_posix()] = {"sha256":sha256(path),"bytes":path.stat().st_size}
     return {
         "content_contract": CONTENT_CONTRACT,
+        "working_geometry_contract": "model-document-2",
         "source_filename": document["source"]["filename"],
         "original_sha256": review["source_sha256"],
         "base_pdf_sha256": plan["source_sha256"],
@@ -456,7 +457,9 @@ def stage(source, base_pdf, searchable, document_path, review_path, plan_path, o
         (temp/"raw").mkdir()
         shutil.copyfile(source, temp/"raw"/source.name)
         shutil.copyfile(searchable, temp/f"{stem}_searchable.pdf")
-        (temp/f"{stem}.json").write_text(json.dumps(document,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+        from adapters.model_json import build_document_contract
+        public_contract = build_document_contract(document, source)
+        (temp/f"{stem}.json").write_text(json.dumps(public_contract,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
         (temp/f"{stem}.md").write_text(markdown(document,review),encoding="utf-8")
         core = log_core(temp, document, review, plan, checks)
         (temp/"LOG.md").write_text(log_text(core, {"events":[]}), encoding="utf-8")
@@ -482,7 +485,12 @@ def seal(bundle_dir, source, base_pdf, document, review, plan, output_zip, inven
     inventory = read_json(inventory_path) if inventory_path else None
     checks = verify_bundle_inputs(source, base_pdf, bundle/f"{stem}_searchable.pdf", doc, ledger, layer_plan, inventory)
     require((bundle/f"{stem}.md").read_text(encoding="utf-8") == markdown(doc,ledger), "Markdown changed after approval")
-    require(read_json(bundle/f"{stem}.json") == doc, "JSON changed after approval")
+    from adapters.model_json import build_document_contract
+    published = read_json(bundle/f"{stem}.json")
+    require(isinstance(published, dict) and isinstance(published.get("meta"), dict)
+            and isinstance(published["meta"].get("created_at"), str), "Missing public contract timestamp")
+    expected = build_document_contract(doc, source, created_at=published["meta"]["created_at"])
+    require(published == expected, "JSON changed after approval")
     recorded_core, delivery = parse_log(bundle/"LOG.md")
     expected_core = log_core(bundle, doc, ledger, layer_plan, checks)
     require(recorded_core == expected_core, "LOG verified core differs from current source, review, QA or artifacts")

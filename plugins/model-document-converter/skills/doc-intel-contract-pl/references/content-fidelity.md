@@ -10,7 +10,7 @@ Te reguły dotyczą konwersji przez MODEL. Narzędzia techniczne renderują, mie
 | Searchable PDF oraz JSON | Pełna widoczna treść każdej strony, także nagłówki, stopki, identyczne powtórzenia i boilerplate; tekst połączony z właściwą geometrią | W pochodnym PDF poprawna niewidoczna warstwa; w JSON jawna struktura i opisy elementów nietekstowych |
 | Markdown do analizy | Cała unikalna treść merytoryczna i dowodowa, oryginalne przypisanie do stron, istotne relacje i identyfikatory | Układ wierszy, bezpieczne formatowanie, usunięcie rzeczywistych powtórzeń formy i dozwolonego boilerplate; obrazy zastąpione opisem |
 
-Zmiana formy MD nie zmienia transkrypcji potrzebnej w OCR ani pełnych bloków JSON. Decyzje o pominięciach i powiązania pominiętych elementów zapisz w roboczym review, z którego assembler tworzy `LOG.md`; nie edytuj jego rdzenia ręcznie. Nie dodawaj do MD/JSON komentarzy procesu, confidence ani logów narzędzi. Wersja kontraktu i hashe, w tym hash oryginału, również pozostają w review/LOG, nie w publicznym JSON. Opis widocznego elementu, np. pustego pola, jest treścią źródłową.
+Zmiana formy MD nie zmienia transkrypcji potrzebnej w OCR ani pełnych bloków JSON. Decyzje o pominięciach i powiązania pominiętych elementów zapisz w roboczym review, z którego assembler tworzy `LOG.md`; nie edytuj jego rdzenia ręcznie. Nie dodawaj do MD/JSON komentarzy procesu, confidence ani logów narzędzi. Wersja kontraktu i hashe pozostają w review/LOG, a publiczny kontrakt 1.2.0 dodatkowo zawiera contract_version i doc_id (SHA-256 oryginału). Confidence MODEL ma wartość null; nie dodawaj arbitralnych ocen pewności. Opis widocznego elementu, np. pustego pola, jest treścią źródłową.
 
 ## Źródło, geometria i wszystkie strony
 

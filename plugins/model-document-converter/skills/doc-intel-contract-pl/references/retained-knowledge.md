@@ -57,7 +57,7 @@ Poprzedni skill używał typów konceptów string/numeric/boolean/date i odniesi
 - Równość tekstu nie dowodzi równości podpisów, pieczęci, adnotacji i obrazów. Nie usuwaj stron ani oryginałów na podstawie tekstowego hasha.
 - Zachowany OCR wymaga kontroli geometrii w `keep` i poza naprawą `patch`, także bez opcjonalnych search checks. `patch` obejmuje pojedyncze całe słowa; dopasowanie obrysu wielowyrazowej linii może przesunąć jej słowa i nie jest dowodem poprawnej lokalizacji.
 
-Hash oryginału, wersja kontraktu, QA, pytania/odpowiedzi i decyzje pozostają w review oraz deterministycznym rdzeniu LOG. Usunięcie `schema_version` i `source.sha256` z publicznego JSON w 0.2.0 nie usuwa kontroli integralności. `seal` porównuje rdzeń z aktualnymi plikami; dopiski dostawy są osobnymi ustrukturyzowanymi zdarzeniami, nie ręczną redakcją LOG.
+Hash oryginału, wersja kontraktu, QA, pytania/odpowiedzi i decyzje pozostają w review oraz deterministycznym rdzeniu LOG. Roboczy document.json zachowuje schemat geometrii 0.2.0. Publiczny kontrakt 1.2.0 przywraca contract_version i doc_id (SHA-256 oryginału), bez usuwania kontroli integralności. `seal` porównuje rdzeń z aktualnymi plikami; dopiski dostawy są osobnymi ustrukturyzowanymi zdarzeniami, nie ręczną redakcją LOG.
 
 ## Podpisy: rozdzielona ścieżka dowodowa
 

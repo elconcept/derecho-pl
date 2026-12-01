@@ -11,7 +11,7 @@ import fitz
 from PIL import Image, ImageDraw, ImageFont
 
 
-FONT_PATH = (Path(__file__).resolve().parents[1] / 'skills' / 'model-ocr' /
+FONT_PATH = (Path(__file__).resolve().parents[1] / 'skills' / 'doc-intel-contract-pl' /
              'assets' / 'DejaVuSans.ttf')
 POLISH = 'Zażółć gęślą jaźń — ŁÓDŹ, żółć, źdźbło, ćma, ń, ą, ę.'
 LONG_LAB_LINE = (

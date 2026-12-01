@@ -1,11 +1,6 @@
----
-name: model-ocr
-description: "Użyj do wiernej konwersji PDF i skanów PNG/JPG/TIFF na searchable PDF, Markdown do analizy i JSON z typami bloków oraz bbox. MODEL czyta obrazy stron, poprawia niewidoczny OCR z zachowaniem oryginalnego PDF, rozstrzyga niepewności z użytkownikiem, zachowuje dane dowodowe dokumentacji medycznej i zapisuje bundle w Google Drive Konwerter oraz ZIP."
----
-
 # MODEL — konwerter dokumentów
 
-Kontrakt wydania 0.2.0. Obowiązuje domyślny zwięzły profil Markdown opisany
+Mechanika PDF z wydania 0.2.0, zachowana w doc-intel-contract-pl. Publiczny kontrakt Document Intelligence 1.2.0 określa główny SKILL.md. Obowiązuje domyślny zwięzły profil Markdown opisany
 poniżej; nowsza decyzja użytkownika zastępuje wcześniejszy obowiązek długiego
 tagu z nazwą dokumentu przy każdej stronie.
 
@@ -16,19 +11,19 @@ OpenDataLoader, MarkItDown, LiteParse, Tesseract, Chandra, ContextGem ani
 zewnętrznego modelu/API do rozpoznawania treści. Nie używaj image generation
 do odtwarzania lub poprawiania dokumentu.
 
-Zacznij od przeczytania [API PDF](references/pdf-api.md),
-[wierności treści](references/content-fidelity.md),
-[kontraktu wyjścia](references/output-contract.md) i
-[zapisu Drive](references/google-drive.md).
+Zacznij od przeczytania [API PDF](pdf-api.md),
+[wierności treści](content-fidelity.md),
+[kontraktu wyjścia](output-contract.md) i
+[zapisu Drive](google-drive.md).
 Dla dokumentacji medycznej przeczytaj również
-[reguły zachowania informacji dowodowych](references/medical-evidence.md).
-[Zachowana wiedza](references/retained-knowledge.md) zawiera taksonomię i reguły
+[reguły zachowania informacji dowodowych](medical-evidence.md).
+[Zachowana wiedza](retained-knowledge.md) zawiera taksonomię i reguły
 typografii, cytatów, list, tabel oraz rozpoznawania struktury dokumentów.
 
 ## Warunki niepodlegające skróceniu
 
 1. Zachowaj oryginał bajtowo w `raw/`; licz SHA-256 z oryginalnego pliku.
-   Hash i wersję kontraktu zapisuj w stanie roboczym/LOG, poza JSON treści.
+   Hash i wersję kontraktu zapisuj w stanie roboczym/LOG. W publicznym JSON doc_id jest SHA-256 oryginału, a contract_version ma wartość 1.2.0.
 2. **Dla wejściowego PDF bazą wyniku zawsze jest oryginalny PDF.** Nie twórz
    nowego PDF z renderów, screenshotów ani PNG. PNG są wyłącznie materiałem
    analitycznym. Zachowaj źródłowe strumienie obrazów, ich rozmiary w pikselach,
@@ -276,8 +271,7 @@ nie drukuj dekoracyjnego ID po akapicie. Każda strona ma reprezentację.
 `==== <original_filename> (Page x/y) ====`. Nie wybieraj go domyślnie.
 Proste tabele emituj jako GFM; HTML jest potrzebny dla scaleń lub relacji
 nagłówków, których GFM nie zachowuje. Nie dodawaj frontmatter, executive
-summary, wniosków ani raportu jakości. Publiczny JSON zawiera treść i bbox,
-bez `schema_version`, `source.sha256`, confidence, silników i decyzji procesu.
+summary, wniosków ani raportu jakości. Publiczny JSON to oryginalny kontrakt 1.2.0 z płaskim blocks[], doc_id, source, gating i meta; zachowuje treść i bbox. Confidence MODEL ma wartość null. Stage/seal wyprowadzają i weryfikują go z roboczego document.json; decyzje procesu zostają w LOG.
 
 W `review.json` zapisz wszystkie kontrole, decyzje pominięcia i odpowiedzi;
 powiąż review z aktualnym hashem źródła, document i layer-plan oraz pełnym

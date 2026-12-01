@@ -11,12 +11,16 @@ Roboczo prowadź `inventory.json`, `document.json`, `layer-plan.json`,
 - `LOG.md`;
 - `raw/<oryginalna_nazwa_z_rozszerzeniem>`.
 
-Publiczny JSON jest pełną reprezentacją źródła, także nagłówków i stopek
+Roboczy `document.json` jest pełną reprezentacją źródła, także nagłówków i stopek
 pomijanych w MD. Zawiera tekst, opisy źródłowe, strony, role i geometrię.
-Nie zawiera `schema_version`, `source.sha256`, engine, confidence, czasów
-przetwarzania, uzasadnień ani decyzji czyszczenia. Wersja kontraktu i hashe
-należą do roboczego review i LOG. Żaden plik roboczy nie jest dodatkowym
-składnikiem bundle ani finalnym załącznikiem.
+Publiczny `<stem>.json` jest kontraktem Document Intelligence 1.2.0 zgodnym z
+[contract.schema.json](../contract/contract.schema.json). Stage i seal wyprowadzają go
+deterministycznie przez `scripts/adapters/model_json.py` z zatwierdzonego odczytu
+i oryginalnego pliku; zawiera `doc_id` (SHA-256 raw), `contract_version`, `source`,
+`blocks[]`, `gating` i `meta`, z zachowaniem geometrii oraz dodatkowych pól dowodowych.
+Confidence MODEL pozostaje null; wszystkie bloki trafiają do kolejki przeglądu.
+Uzasadnienia, QA i decyzje czyszczenia pozostają w review/LOG. Żaden plik roboczy
+nie jest dodatkowym składnikiem bundle ani finalnym załącznikiem.
 
 Nie wstawiaj danych z pamięci, kontekstu sprawy ani późniejszej analizy.
 Podejrzenie użytkownika wyznacza potrzebę zachowania dowodów, ale nie staje
@@ -24,7 +28,7 @@ się transkrypcją dokumentu.
 
 ## 2. Źródło, strony i geometria
 
-Przykład struktury; tekst i liczby są ilustracją, nie domyślnymi danymi:
+Przykład struktury roboczego `document.json` (nie publicznego kontraktu 1.2.0); tekst i liczby są ilustracją, nie domyślnymi danymi:
 
 ```json
 {
