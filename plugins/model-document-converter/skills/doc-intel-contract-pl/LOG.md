@@ -22,3 +22,7 @@ Historia ingerencji w skill (append-only). Nie jest logiem przetworzenia konkret
 ## 2026-12-01 — korekta środowiska CI
 
 - Pierwszy przebieg Actions 46756611514: Ubuntu dostarczyło font o innym SHA-256; przygotowanie Dokumentów zostało poprawnie zablokowane. CI pobiera dokładny pakiet Debian fonts-dejavu-core 2.37-8 z oficjalnego repozytorium i nadal używa niezmienionego prepare_font.py do weryfikacji SHA-256. Nie dodano fontu do repozytorium, nie zmieniono skilla ani kontroli QA.
+
+## 2026-12-01 — weryfikacja CI i korekta odnośników historycznych
+
+- Przebieg Actions 46756843783: kontrakt 207 PASS, regresja PDF/podpisów/pakowania 83 PASS, deterministyczny E2E 1 PASS, citation-grounding 95 PASS, zawiadomienie 9 PASS, walidacja marketplace PASS. Preflight wydania wykrył pięć nieaktualnych odnośników w historycznym `docs/SELF_EVALUATION.md` z 0.2.0. Przekierowano wyłącznie ich adresy do oryginalnych plików w przypiętym commicie ddfa5151219c2ae07ee2cfef7b8bf24fc8bf98f2. Bez zmiany instrukcji, kodu konwersji, reguł walidacji lub treści ustaleń historycznego raportu.
