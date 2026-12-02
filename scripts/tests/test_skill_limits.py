@@ -63,7 +63,7 @@ class SkillLimits(unittest.TestCase):
 
     def test_frontmatter_is_not_body(self):
         body = "Przeczytaj źródło.\n"
-        extra = "metadata:\n  long_note: |\n" + "    " + (" abc" * 8000) + "\n" + "    x\n" * 510
+        extra = "metadata:\n  long_note: |\n" + "    abc" + (" abc" * 7999) + "\n" + "    x\n" * 510
         r = self.measure(body=body, extra=extra)
         self.assertEqual(r["body_lines"], 1)
         self.assertEqual(r["body_chars"], len(body))
