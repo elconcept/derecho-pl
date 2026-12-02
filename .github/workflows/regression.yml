@@ -28,7 +28,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m pip install PyYAML==6.0.2
+      - run: python -m pip install -r scripts/requirements-skill-audit.txt
+      - run: python -m unittest discover -s scripts/tests -v
       - run: node scripts/check-marketplace.mjs
       - run: python scripts/check-skills.py
 
@@ -52,7 +53,7 @@ jobs:
           # Use the original Debian font build, not Ubuntu's different byte representation.
           curl --fail --silent --show-error --location --retry 3 https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-8_all.deb --output "$RUNNER_TEMP/dejavu.deb"
           dpkg-deb --extract "$RUNNER_TEMP/dejavu.deb" "$RUNNER_TEMP/dejavu"
-          python -m pip install -r plugins/model-document-converter/skills/doc-intel-contract-pl/requirements.txt -r plugins/model-document-converter/skills/doc-intel-contract-pl/requirements-signatures.txt "PyMuPDF==1.26.6" pytest==8.4.2 PyYAML==6.0.2
+          python -m pip install -r plugins/model-document-converter/skills/doc-intel-contract-pl/requirements.txt -r plugins/model-document-converter/skills/doc-intel-contract-pl/requirements-signatures.txt "PyMuPDF==1.26.6" pytest==8.4.2 -r scripts/requirements-skill-audit.txt
           python plugins/model-document-converter/skills/doc-intel-contract-pl/scripts/prepare_font.py --source "$RUNNER_TEMP/dejavu/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" --install
           python -m pip freeze
           mkdir -p test-results

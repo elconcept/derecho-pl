@@ -7,3 +7,8 @@
 - Pominięto wyłącznie techniczne metadane macOS (`.DS_Store`, `__MACOSX/`). Dodano niniejszy LOG.
 - Frontmatter odczytany; description 872 znaki, 228 wierszy SKILL.md, 12382 znaki treści. Przekroczony preferowany limit 5000 znaków. Nie redagowano instrukcji ani nie zmieniano nazw powiązanych skilli; ewentualne korekty wymagają numerowanego diffu i akceptacji autora.
 - Nie przeprowadzono evali zachowania LLM. Sam import nie potwierdza pełnej orkiestracji.
+
+## 2026-12-02 — korekta nazwy i zasad pomiaru (0.2.1)
+
+- Na polecenie autora przywrócono nazwę katalogu z oryginalnego archiwum: `atak-przeciwnika`; pole `name` zmieniono z `atak-przeciwnika-pl` na `atak-przeciwnika`. To jedyna zmiana w `SKILL.md`. Description, ciało, metadane, atrybucja i licencja pozostały bez zmian. Poprzednie wpisy LOG i historyczne nazwy źródeł pozostają zachowane.
+- Nowa polityka długości: hardgate ciała bez frontmatter 500 wierszy i 5000 tokenów, description 1024 znaki; zalecenia opis 150 znaków (do 250, gdy konieczne) i ciało 150 wierszy. Przekroczenie zalecenia jest do weryfikacji, nie FAIL. Wcześniejszy pomiar 5000 znaków i całkowitej długości pliku nie jest obowiązującym limitem. Nie skracano treści. Szczegóły: `references/ci-validation.md` w korzeniu repozytorium.

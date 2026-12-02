@@ -26,3 +26,7 @@ Historia ingerencji w skill (append-only). Nie jest logiem przetworzenia konkret
 ## 2026-12-01 — weryfikacja CI i korekta odnośników historycznych
 
 - Przebieg Actions 46756843783: kontrakt 207 PASS, regresja PDF/podpisów/pakowania 83 PASS, deterministyczny E2E 1 PASS, citation-grounding 95 PASS, zawiadomienie 9 PASS, walidacja marketplace PASS. Preflight wydania wykrył pięć nieaktualnych odnośników w historycznym `docs/SELF_EVALUATION.md` z 0.2.0. Przekierowano wyłącznie ich adresy do oryginalnych plików w przypiętym commicie ddfa5151219c2ae07ee2cfef7b8bf24fc8bf98f2. Bez zmiany instrukcji, kodu konwersji, reguł walidacji lub treści ustaleń historycznego raportu.
+
+## 2026-12-02 — bramki długości przy walidacji wydania
+
+- Zewnętrzny preflight `tools/release.py` stosuje tę samą politykę długości co walidator marketplace: maks. 500 wierszy i 5000 tokenów ciała bez frontmatter, description maks. 1024 znaki; zalecenia zgłaszane jako do weryfikacji. Przenośna kopia `tools/skill_limits.py` jest kontrolowana bajtowo w CI. Tokenizer referencyjny o200k_base, tiktoken 0.12.0. Nie zmieniono SKILL.md, pipeline konwersji ani kontraktu JSON.

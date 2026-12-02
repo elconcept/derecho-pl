@@ -14,7 +14,7 @@ Raporty niezależne są w [katalogu audyt](audyt/), w tym [audyt MODEL Konwerter
 |---|---|---|
 | [Dokumenty](plugins/model-document-converter) | 0.3.0 | PDF i obrazy → searchable PDF, zwarty MD, kontrakt Document Intelligence 1.2.0, LOG, raw |
 | [Zawiadomienie o przestępstwie](plugins/zawiadomienie-o-przestepstwie) | 1.0.0 | Relacja pokrzywdzonego i zawiadomienie; jeden samodzielny skill, relacje w repo `elconcept/legal` |
-| [Fundament weryfikacyjny](plugins/fundament-weryfikacyjny) | 0.2.0 | Ocena wejścia, routing pracy prawnej, mechaniczna weryfikacja cytowań i atak przeciwnika |
+| [Fundament weryfikacyjny](plugins/fundament-weryfikacyjny) | 0.2.1 | Ocena wejścia, routing pracy prawnej, mechaniczna weryfikacja cytowań i atak przeciwnika |
 
 ## Import do ChatGPT
 

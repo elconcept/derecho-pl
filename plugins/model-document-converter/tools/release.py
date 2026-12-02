@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 import yaml
+from skill_limits import inspect_skill
 
 sys.dont_write_bytecode=True
 SKIP_DIRS={".git","__pycache__",".pytest_cache","dist"}
@@ -100,12 +101,9 @@ def validate(root):
     skills=list((root/"skills").iterdir())
     require(len(skills)==1 and skills[0].is_dir() and skills[0].name=="doc-intel-contract-pl","Exactly one intended Skill required")
     skill=skills[0]
-    text=(skill/"SKILL.md").read_text(encoding="utf-8")
-    require(text.startswith("---\n"),"Skill frontmatter missing")
-    parts=text.split("---",2)
-    meta=yaml.safe_load(parts[1])
-    require(set(meta)=={"name","description"} and meta["name"]=="doc-intel-contract-pl" and isinstance(meta["description"],str),"Invalid Skill metadata")
-    require(bool(parts[2].strip()) and len(text.splitlines())<=500,"Skill body missing/oversized")
+    meta, skill_metrics = inspect_skill((skill/"SKILL.md").read_bytes().decode("utf-8"), skill.name)
+    require(set(meta)=={"name","description"},"Invalid Skill metadata")
+    require(not skill_metrics["hard_failures"],"; ".join(skill_metrics["hard_failures"]))
     agent=yaml.safe_load((skill/"agents/openai.yaml").read_text(encoding="utf-8"))
     require(isinstance(agent.get("interface"),dict),"Agent interface missing")
     for key in ("display_name","short_description","default_prompt"):
@@ -124,7 +122,7 @@ def validate(root):
     require((skill/"assets/DejaVuSans.ttf").is_file(),"Unicode font missing")
     require((root/"docs/SELF_EVALUATION.md").is_file(),"Source self-evaluation missing")
     return {"ok":True,"scope":"private","format":"Agent Plugins 1.0","name":manifest["name"],"version":manifest["version"],"skills":1,
-            "app_bindings":1,"files":len(files),"bytes":sum(x.stat().st_size for x in files),"public_submission":"not_requested_not_certified"}
+            "app_bindings":1,"skill_metrics":skill_metrics,"files":len(files),"bytes":sum(x.stat().st_size for x in files),"public_submission":"not_requested_not_certified"}
 
 
 def package(root,output):

@@ -1,5 +1,5 @@
 ---
-name: atak-przeciwnika-pl
+name: atak-przeciwnika
 description: >-
   Jednoprzebiegowy atak przeciwnika procesowego na argumentację prawną - wciela się
   w doświadczonego pełnomocnika drugiej strony, któremu wręczono Twoje pismo z poleceniem
