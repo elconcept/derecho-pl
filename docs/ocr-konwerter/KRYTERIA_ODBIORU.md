@@ -1,4 +1,4 @@
-# MODEL Konwerter — kryteria odbioru i instrukcja niezależnego audytu
+# ocr-konwerter — kryteria odbioru i instrukcja niezależnego audytu
 
 **Wersja:** 1.0, 2026-11-27.  
 **Kontrakt oceniany:** [ZALOZENIA.md](ZALOZENIA.md), R01–R45.  

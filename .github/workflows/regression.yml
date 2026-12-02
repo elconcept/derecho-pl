@@ -42,7 +42,7 @@ jobs:
         run: python scripts/check-skills.py
 
   documents:
-    name: Dokumenty - contract, PDF, E2E and package
+    name: ocr-konwerter - contract, PDF, E2E and package
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -61,22 +61,22 @@ jobs:
           # Use the original Debian font build, not Ubuntu's different byte representation.
           curl --fail --silent --show-error --location --retry 3 https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-8_all.deb --output "$RUNNER_TEMP/dejavu.deb"
           dpkg-deb --extract "$RUNNER_TEMP/dejavu.deb" "$RUNNER_TEMP/dejavu"
-          python -m pip install -r plugins/model-document-converter/skills/doc-intel-contract-pl/requirements.txt -r plugins/model-document-converter/skills/doc-intel-contract-pl/requirements-signatures.txt "PyMuPDF==1.26.6" pytest==8.4.2 -r scripts/requirements-skill-audit.txt
-          python plugins/model-document-converter/skills/doc-intel-contract-pl/scripts/prepare_font.py --source "$RUNNER_TEMP/dejavu/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" --install
+          python -m pip install -r plugins/ocr-konwerter/skills/ocr-konwerter/requirements.txt -r plugins/ocr-konwerter/skills/ocr-konwerter/requirements-signatures.txt "PyMuPDF==1.26.6" pytest==8.4.2 -r scripts/requirements-skill-audit.txt
+          python plugins/ocr-konwerter/skills/ocr-konwerter/scripts/prepare_font.py --source "$RUNNER_TEMP/dejavu/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" --install
           python -m pip freeze
           mkdir -p test-results
       - name: Original document contract regressions
         if: always() && steps.deps.outcome == 'success'
-        run: python -m pytest -ra plugins/model-document-converter/skills/doc-intel-contract-pl/tests --junitxml=test-results/document-contract.xml
+        run: python -m pytest -ra plugins/ocr-konwerter/skills/ocr-konwerter/tests --junitxml=test-results/document-contract.xml
       - name: PDF geometry, OCR-layer integrity, signatures and bundle regressions
         if: always() && steps.deps.outcome == 'success'
-        run: python -m pytest -ra plugins/model-document-converter/tests --ignore=plugins/model-document-converter/tests/test_grounding_e2e.py --junitxml=test-results/pdf.xml
+        run: python -m pytest -ra plugins/ocr-konwerter/tests --ignore=plugins/ocr-konwerter/tests/test_grounding_e2e.py --junitxml=test-results/pdf.xml
       - name: E2E - real image-only PDF to sealed bundle to citation-grounding
         if: always() && steps.deps.outcome == 'success'
-        run: python -m pytest -ra plugins/model-document-converter/tests/test_grounding_e2e.py --junitxml=test-results/e2e.xml
+        run: python -m pytest -ra plugins/ocr-konwerter/tests/test_grounding_e2e.py --junitxml=test-results/e2e.xml
       - name: Release preflight and ZIP
         if: always() && steps.deps.outcome == 'success'
-        run: python plugins/model-document-converter/tools/release.py plugins/model-document-converter --zip "$RUNNER_TEMP/document-plugin.zip"
+        run: python plugins/ocr-konwerter/tools/release.py plugins/ocr-konwerter --zip "$RUNNER_TEMP/document-plugin.zip"
       - name: Publish test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -98,7 +98,7 @@ jobs:
           node-version: "22"
       - name: Run original grounding harness with producer's normalization contract
         run: |
-          export NORMALIZACJA_CASES="$GITHUB_WORKSPACE/plugins/model-document-converter/skills/doc-intel-contract-pl/contract/normalizacja.cases.json"
+          export NORMALIZACJA_CASES="$GITHUB_WORKSPACE/plugins/ocr-konwerter/skills/ocr-konwerter/contract/normalizacja.cases.json"
           test -s "$NORMALIZACJA_CASES"
           node plugins/fundament-weryfikacyjny/skills/citation-grounding/scripts/test-grounding.mjs
 

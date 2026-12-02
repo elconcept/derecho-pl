@@ -100,6 +100,8 @@ class SkillLimits(unittest.TestCase):
             skill = root / "plugins/example/skills/sample"
             skill.mkdir(parents=True)
             (skill / "LOG.md").write_text("Log\n", encoding="utf-8")
+            (skill / "agents").mkdir()
+            (skill / "agents/openai.yaml").write_text("interface:\n  display_name: Sample\n  short_description: Sample\n  default_prompt: Run sample\n", encoding="utf-8")
             (root / "references").mkdir()
             (root / "references/format-pluginu-funkcyjnego.md").touch()
             for desc, expected in (("x" * 251, 0), ("x" * 1025, 1)):
@@ -109,8 +111,17 @@ class SkillLimits(unittest.TestCase):
                 self.assertIn("DO WERYFIKACJI", out.getvalue())
                 self.assertIn("SKILL_METRICS", out.getvalue())
 
+    def test_all_marketplace_skills_have_agent_metadata(self):
+        for skill in (ROOT / "plugins").glob("*/skills/*/SKILL.md"):
+            with self.subTest(skill=skill):
+                self.assertTrue((skill.parent / "agents/openai.yaml").is_file())
+
+    def test_ocr_single_skill_identity(self):
+        plugin = ROOT / "plugins/ocr-konwerter"
+        self.assertEqual([p.parent.name for p in (plugin / "skills").glob("*/SKILL.md")], ["ocr-konwerter"])
+
     def test_portable_release_validator_matches_canonical(self):
-        portable = ROOT / "plugins/model-document-converter/tools/skill_limits.py"
+        portable = ROOT / "plugins/ocr-konwerter/tools/skill_limits.py"
         self.assertEqual(portable.read_bytes(), (SCRIPTS / "skill_limits.py").read_bytes())
 
 

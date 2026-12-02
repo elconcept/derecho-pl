@@ -224,3 +224,7 @@ teraz blokuje. Kto opiera automat na kodzie wyjścia, zobaczy więcej blokad.
 ## 2026-12-01 — CI / regresja
 
 - Oryginalny harness Node.js wykonywany w GitHub Actions z NORMALIZACJA_CASES wskazującym tablicę producenta. Test E2E w Dokumenty sprawdza eksport ZIP oraz rzeczywisty CLI ground-citations.mjs. Nie zmieniono kodu ani SKILL.md. Wyniki wykonania CI są w GitHub Actions, a zakres w `references/ci-validation.md` w korzeniu repozytorium.
+
+## 2026-12-02 — uzupełnienie metadanych agenta (0.2.2)
+
+- Dodano `agents/openai.yaml` z nazwą wyświetlaną, krótkim opisem, promptem wskazującym rzeczywisty identyfikator skilla i `allow_implicit_invocation: true`. Uaktualniono w test-grounding.mjs wyłącznie nazwę producenta wspólnej tablicy normalizacji i ścieżki jej wyszukiwania do ocr-konwerter; logika weryfikacji cytowań i SKILL.md bez zmian.

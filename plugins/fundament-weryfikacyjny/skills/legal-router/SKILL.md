@@ -8,7 +8,7 @@ description: >
   orzeczen i przepisow uruchom weryfikacja orzeczen uzywajac mccp `saos` i weryfikacje
   przepisow uzywajac mcp `isap-cite`. Brak pliku z subsumpcja uruchom `subsumpcja`. Brak
   sidecara .md z zawartoscia dostosowana do analizy LLM dokumentu lub brak sidecarda 
-  .json ze znormalizowana do do kontraktu zawartoscia - uruchom `dokumenty`. Drobne poprawki
+  .json ze znormalizowana do do kontraktu zawartoscia - uruchom `ocr-konwerter`. Drobne poprawki
   uruchom `atak-przeciwnika`, zlozona redakcja uruchom  kontradyktoryjna debata `adversarial-review`
   a nastepnie `pierwsze-wrazenie-sedziego`. Którykolwiek ze wspominanych skilli
   wskazał poprawki - wdrażaj je natychmiast i powtarzaj skilla iteracyjnie.

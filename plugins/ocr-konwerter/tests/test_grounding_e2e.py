@@ -20,7 +20,7 @@ from test_content_bundle import bind, bundle, check_signatures
 from test_pdf_pipeline import plan_for_new_layer, scan_layer_lines
 
 PLUGIN = Path(__file__).resolve().parents[1]
-SCRIPTS = PLUGIN / "skills/doc-intel-contract-pl/scripts"
+SCRIPTS = PLUGIN / "skills/ocr-konwerter/scripts"
 REPO = PLUGIN.parents[1]
 sys.path.insert(0, str(SCRIPTS))
 import pdf_pipeline

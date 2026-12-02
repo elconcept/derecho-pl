@@ -1,4 +1,4 @@
-# MODEL Konwerter — pochodzenie decyzji i stan rozbieżności
+# ocr-konwerter — pochodzenie decyzji i stan rozbieżności
 
 **Stan dokumentacji:** 2026-11-27.  
 **Specyfikacja normatywna:** [ZALOZENIA.md](ZALOZENIA.md), wersja 1.0.  
@@ -15,9 +15,9 @@ Ten rejestr oddziela wymagania użytkownika, wybory implementacji, ustalenia aud
 | Wersja kodu oceniana przez audyt MODEL 0.2.0 | [`18f6fffc8bc1a82677ebe9b88dc1d60fdf7fa096`](https://github.com/elconcept/derecho-pl/commit/18f6fffc8bc1a82677ebe9b88dc1d60fdf7fa096) |
 | Raport A2 | [`audyt/2026-11-27T03-25-01Z_v0.2.0/AUDYT_DERECHO_PL_0_2_0.md`](../../audyt/2026-11-27T03-25-01Z_v0.2.0/AUDYT_DERECHO_PL_0_2_0.md) |
 | Blob raportu A2 w odczytanym drzewie | `92d07ec7c1e227b6f4652e027f9b343e079754e9` |
-| Dawne rozliczenie G62 przez autora pluginu | [`AUDIT_REMEDIATION.md`](../../plugins/model-document-converter/docs/AUDIT_REMEDIATION.md) — opis zmian, nie zamiennik A2. |
+| Dawne rozliczenie G62 przez autora pluginu | [`AUDIT_REMEDIATION.md`](../../plugins/ocr-konwerter/docs/AUDIT_REMEDIATION.md) — opis zmian, nie zamiennik A2. |
 
-Raport Gemini w drugim katalogu `audyt/` dotyczy innego pluginu. Nie przypisujemy jego wyników MODEL Konwerterowi. Istniejące raporty pozostają historycznymi dokumentami; kolejne wyniki powinny powstać w nowym katalogu audytu z własnym przypiętym commitem.
+Raport Gemini w drugim katalogu `audyt/` dotyczy innego pluginu. Nie przypisujemy jego wyników ocr-konwerter. Istniejące raporty pozostają historycznymi dokumentami; kolejne wyniki powinny powstać w nowym katalogu audytu z własnym przypiętym commitem.
 
 ## 2. Wymagania i świadome interpretacje
 

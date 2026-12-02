@@ -1,5 +1,5 @@
 ---
-name: doc-intel-contract-pl
+name: ocr-konwerter
 description: >-
   Normalizuje bezposredni odczyt PDF i skanow przez MODEL do audytowalnego
   kontraktu Document Intelligence {block_type, bbox, text, confidence} 1.2.0.
@@ -13,7 +13,7 @@ description: >-
   Komplementarny do citation-grounding.
 ---
 
-# doc-intel-contract-pl - kontrakt wyjscia Document Intelligence
+# ocr-konwerter - kontrakt wyjscia Document Intelligence
 
 ## Po co
 Rozne formaty OCR/PDF nie daja same z siebie wspolnej, sprawdzalnej podstawy
@@ -32,7 +32,7 @@ osobowe zachowaj w tresci; nie maskuj, nie anonimizuj.
 Dla PDF/obrazu obowiazkowo przeczytaj [workflow MODEL](references/model-pdf-workflow.md),
 [API PDF](references/pdf-api.md), [kontrakt wydania](references/output-contract.md)
 i [wiernosc tresci](references/content-fidelity.md). To mechanika plikow i kontroli
-z Dokumenty 0.2.0, nie osobny skill i nie alternatywny publiczny kontrakt.
+z referencji ocr-konwerter, nie osobny skill i nie alternatywny publiczny kontrakt.
 MODEL czyta wszystkie rendery sam; skrypty tylko renderuja, mierza, wstawiaja
 zatwierdzony tekst i sprawdzaja integralnosc. Nie uruchamiaj zadnego dawnego
 silnika OCR. Przed praca sprawdz podpisy oryginalu; zachowaj raw bajtowo.
@@ -143,7 +143,7 @@ Fixture wierny zjawisku: `tests/fixtures/pismo_pl_typografia.sample.json`.
 
 ## Uzycie (CLI)
 ```bash
-cd doc-intel-contract-pl
+cd ocr-konwerter
 python scripts/normalize.py --engine model-json --source AKTA.pdf document.json --pretty > kontrakt.json
 python scripts/grounding_bridge.py kontrakt.json --quotes cytaty.txt --pretty
 ```
@@ -192,7 +192,7 @@ zwiazanego hashem z oryginalem i liczby fizycznych stron PDF; `split(pages, rule
 total_pages=N)` daje `failed`, gdy parser zwrocil mniej stron, niz ma plik.
 
 ## Miejsce w drabince PDF
-`routing_gate -> MODEL -> doc-intel-contract-pl -> [split_packet] -> {gating do czlowieka | citation-grounding}`.
+`routing_gate -> MODEL -> ocr-konwerter -> [split_packet] -> {gating do czlowieka | citation-grounding}`.
 
 ## Granica governance (Article III)
 Skill PRZYGOTOWUJE kolejke `review_required` i wspolrzedne cytatu. NIE dokonuje
@@ -218,7 +218,7 @@ python -m pytest -q tests
 ```
 Normalizacja i grounding: czysty Python 3.11+ stdlib. Mechanika PDF: wymagania w requirements.txt.
 
-## Wspolne reguly Dokumenty
+## Wspolne reguly ocr-konwerter
 
 ### Ochrona integralnosci
 Zachowuj dane osobowe, podpisy, pieczatki i metadane widoczne w zrodle. Nie anonimizuj,

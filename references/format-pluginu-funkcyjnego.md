@@ -1,6 +1,6 @@
 # Format plugina funkcyjnego
 
-Anatomia plugina „per funkcja" (fundament-weryfikacyjny, dokumenty, jakosc-tresci, orzecznictwo-zrodla) -
+Anatomia plugina „per funkcja" (fundament-weryfikacyjny, ocr-konwerter, jakosc-tresci, orzecznictwo-zrodla) -
 wzorzec do rozbudowy tego marketplace o kolejne bundle i do skill-packów.
 Zaadaptowany z formatu 24 plugarów `akunikkola/claude-for-legal-finland` (MIT), który
 z kolei odwzorowuje `anthropics/claude-for-legal`.

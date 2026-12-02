@@ -10,7 +10,7 @@ import unittest
 import pymupdf as fitz
 from test_content_bundle import example, bind
 
-SCRIPTS=Path(__file__).resolve().parents[1]/"skills/doc-intel-contract-pl/scripts"
+SCRIPTS=Path(__file__).resolve().parents[1]/"skills/ocr-konwerter/scripts"
 sys.path.insert(0,str(SCRIPTS))
 import assemble_bundle as bundle
 import check_signatures

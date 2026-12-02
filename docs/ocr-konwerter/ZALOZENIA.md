@@ -1,7 +1,7 @@
-# MODEL Konwerter — założenia i wymagania produktu
+# ocr-konwerter — założenia i wymagania produktu
 
 **Wersja specyfikacji:** 1.0, 2026-11-27.  
-**Produkt:** `model-document-converter`, jeden główny Skill `model-ocr`.  
+**Produkt:** `ocr-konwerter`, jeden główny Skill `ocr-konwerter`.  
 **Rola dokumentu:** normatywny punkt odniesienia dla implementacji i niezależnego audytu.  
 **Zakres:** konwersja pojedynczego dokumentu PDF lub obsługiwanego pliku obrazu do spójnego pakietu.
 
@@ -41,9 +41,9 @@ Specyfikacja nie ocenia autentyczności konkretnego dokumentu ani odpowiedzialno
 | **U2 — uwagi po smoke teście** | Oryginalny PDF jako baza, zachowanie obrazów, geometria słów/linii i twarda kontrola po zapisie. |
 | **U3 — doprecyzowanie celu MD i audyt 0.1.0** | MD ma oszczędzać kontekst, zachowywać informacje istotne dla analizy i usuwać rutynowy szum. Użytkownik polecił przyjąć 17 ustaleń G62 za potwierdzone i nie odtwarzać identycznego audytu ponownie. |
 | **U4 — zamówienie repozytorium i dokumentacji założeń** | `derecho-pl` ma zawierać marketplace i kolejne pluginy; założenia muszą umożliwiać niezależny audyt bez dostępu do rozmowy. |
-| **A1 — przyjęty audyt 0.1.0** | G62-01…G62-17; repozytoryjne [rozliczenie autora](../../plugins/model-document-converter/docs/AUDIT_REMEDIATION.md) pomaga odnaleźć wymagania, ale nie zastępuje niezależnego dowodu. |
+| **A1 — przyjęty audyt 0.1.0** | G62-01…G62-17; repozytoryjne [rozliczenie autora](../../plugins/ocr-konwerter/docs/AUDIT_REMEDIATION.md) pomaga odnaleźć wymagania, ale nie zastępuje niezależnego dowodu. |
 | **A2 — niezależny audyt 0.2.0** | [Raport w `audyt/`](../../audyt/2026-11-27T03-25-01Z_v0.2.0/AUDYT_DERECHO_PL_0_2_0.md), dotyczący commita `18f6fffc8bc1a82677ebe9b88dc1d60fdf7fa096`. DPL-01…DPL-06 wskazują dalsze luki i zalecenia. |
-| **S — dostarczone skille źródłowe** | Wiedza rozliczona w [mapie zachowania](../../plugins/model-document-converter/docs/SELF_EVALUATION.md), [pochodzeniu źródeł](../../plugins/model-document-converter/docs/SOURCE_PROVENANCE.md) i [zachowanej wiedzy](../../plugins/model-document-converter/skills/model-ocr/references/retained-knowledge.md). |
+| **S — dostarczone skille źródłowe** | Wiedza rozliczona w [mapie zachowania](../../plugins/ocr-konwerter/docs/SELF_EVALUATION.md), [pochodzeniu źródeł](../../plugins/ocr-konwerter/docs/SOURCE_PROVENANCE.md) i [zachowanej wiedzy](../../plugins/ocr-konwerter/skills/ocr-konwerter/references/retained-knowledge.md). |
 
 Polecenia użytkownika są nadrzędne. Ten dokument je porządkuje i doprecyzowuje warunki odbioru; nie może ich po cichu osłabiać. Kod, schemat, instrukcja Skilla i raport autora są przedmiotem audytu, nie samodzielnym dowodem spełnienia zamówienia. Zalecenia audytora dotyczące rozwoju, np. CI lub benchmarku, są oznaczone oddzielnie od pierwotnych wymagań użytkownika.
 
@@ -295,7 +295,7 @@ Potwierdzone G62-01…G62-17 oraz zapisane ustalenia A2 są wejściem do dalszej
 
 ### R45 — repozytorium marketplace
 
-`derecho-pl` ma być repozytorium marketplace z pierwszym pluginem MODEL Konwerter i możliwością dodania kolejnych pluginów. Manifest marketplace, lokalna ścieżka pluginu, manifesty pluginu i deklarowane komponenty muszą być wzajemnie zgodne i przyjmowane przez docelowy host. Opis bieżącego sposobu importu i zależności musi odpowiadać dystrybucji. Sam poprawny JSON, publikacja kodu lub prywatna instalacja nie dowodzą udanego importu marketplace ani publicznego zatwierdzenia w katalogu. Takie zdarzenia wymagają osobnego potwierdzenia.
+`derecho-pl` ma być repozytorium marketplace z pierwszym pluginem ocr-konwerter i możliwością dodania kolejnych pluginów. Manifest marketplace, lokalna ścieżka pluginu, manifesty pluginu i deklarowane komponenty muszą być wzajemnie zgodne i przyjmowane przez docelowy host. Opis bieżącego sposobu importu i zależności musi odpowiadać dystrybucji. Sam poprawny JSON, publikacja kodu lub prywatna instalacja nie dowodzą udanego importu marketplace ani publicznego zatwierdzenia w katalogu. Takie zdarzenia wymagają osobnego potwierdzenia.
 
 ## Warunek zakończenia
 

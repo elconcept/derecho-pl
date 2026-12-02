@@ -14,7 +14,7 @@ import fitz
 
 from pdf_fixtures import make_image, make_scan_pdf, make_signature_pdf, sha
 
-SCRIPT_DIR = (Path(__file__).resolve().parents[1] / 'skills' / 'doc-intel-contract-pl' / 'scripts')
+SCRIPT_DIR = (Path(__file__).resolve().parents[1] / 'skills' / 'ocr-konwerter' / 'scripts')
 sys.path.insert(0, str(SCRIPT_DIR))
 import check_signatures as CHECK
 

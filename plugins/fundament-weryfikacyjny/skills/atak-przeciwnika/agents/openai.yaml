@@ -1,0 +1,6 @@
+interface:
+  display_name: "Atak przeciwnika"
+  short_description: "Jednoprzebiegowy stress-test argumentacji prawnej"
+  default_prompt: "Uruchom $atak-przeciwnika: zaatakuj przekazaną argumentację z perspektywy pełnomocnika drugiej strony, wskaż jej słabe punkty i możliwe zarzuty."
+policy:
+  allow_implicit_invocation: true

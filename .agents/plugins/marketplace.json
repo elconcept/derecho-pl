@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "model-document-converter",
+      "name": "ocr-konwerter",
       "source": {
         "source": "local",
-        "path": "./plugins/model-document-converter"
+        "path": "./plugins/ocr-konwerter"
       },
       "policy": {
         "installation": "AVAILABLE",

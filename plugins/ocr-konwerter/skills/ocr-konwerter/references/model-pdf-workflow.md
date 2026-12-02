@@ -1,6 +1,6 @@
 # MODEL — konwerter dokumentów
 
-Mechanika PDF z wydania 0.2.0, zachowana w doc-intel-contract-pl. Publiczny kontrakt Document Intelligence 1.2.0 określa główny SKILL.md. Obowiązuje domyślny zwięzły profil Markdown opisany
+Mechanika PDF skilla ocr-konwerter. Publiczny kontrakt Document Intelligence 1.2.0 określa główny SKILL.md. Obowiązuje domyślny zwięzły profil Markdown opisany
 poniżej; nowsza decyzja użytkownika zastępuje wcześniejszy obowiązek długiego
 tagu z nazwą dokumentu przy każdej stronie.
 

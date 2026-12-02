@@ -1,0 +1,6 @@
+interface:
+  display_name: "Weryfikacja cytowań"
+  short_description: "Mechaniczna kontrola cytatów i ich źródeł"
+  default_prompt: "Uruchom $citation-grounding: sprawdź cytaty na podstawie dostępnych dokumentów źródłowych i przedstaw wynik mechanicznej weryfikacji."
+policy:
+  allow_implicit_invocation: true

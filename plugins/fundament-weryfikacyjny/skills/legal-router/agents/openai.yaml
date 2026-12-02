@@ -1,0 +1,6 @@
+interface:
+  display_name: "Router pracy prawnej"
+  short_description: "Dobór i kolejność skilli dla zadania prawnego"
+  default_prompt: "Uruchom $legal-router: oceń stan teczki i zadanie prawne, dobierz właściwą ścieżkę pracy i uzasadnij kolejność skilli."
+policy:
+  allow_implicit_invocation: true

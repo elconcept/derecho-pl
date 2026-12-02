@@ -8,6 +8,7 @@ import ast
 import json
 import subprocess
 import sys
+import yaml
 
 from skill_limits import inspect_skill
 
@@ -27,6 +28,17 @@ def main(root=ROOT):
             log = path.parent / "LOG.md"
             if not log.is_file() or not log.stat().st_size:
                 report["hard_failures"].append("missing/empty LOG.md")
+            agent = path.parent / "agents/openai.yaml"
+            try:
+                meta = yaml.safe_load(agent.read_text(encoding="utf-8"))
+                interface = meta.get("interface") if isinstance(meta, dict) else None
+                if not isinstance(interface, dict) or any(
+                    not isinstance(interface.get(key), str) or not interface[key].strip()
+                    for key in ("display_name", "short_description", "default_prompt")
+                ):
+                    raise ValueError("missing interface fields")
+            except (OSError, ValueError, yaml.YAMLError) as exc:
+                report["hard_failures"].append(f"invalid/missing agents/openai.yaml: {exc}")
             report["path"] = relative
             print("SKILL_METRICS " + json.dumps(report, ensure_ascii=False))
             errors.extend(f"{relative}: {item}" for item in report["hard_failures"])
@@ -57,7 +69,7 @@ def main(root=ROOT):
     if errors:
         print("\n".join("FAIL " + e for e in errors), file=sys.stderr)
         return 1
-    print(f"PASS syntax and LOGs for {len(skills)} skills")
+    print(f"PASS syntax, LOGs and agent metadata for {len(skills)} skills")
     return 0
 
 

@@ -99,7 +99,7 @@ def validate(root):
             "Verified required Google Drive binding differs")
     require(not (root/"mcp.json").exists() and not (root/".mcp.json").exists(),"Unexpected server configuration")
     skills=list((root/"skills").iterdir())
-    require(len(skills)==1 and skills[0].is_dir() and skills[0].name=="doc-intel-contract-pl","Exactly one intended Skill required")
+    require(len(skills)==1 and skills[0].is_dir() and skills[0].name=="ocr-konwerter","Exactly one intended Skill required")
     skill=skills[0]
     meta, skill_metrics = inspect_skill((skill/"SKILL.md").read_bytes().decode("utf-8"), skill.name)
     require(set(meta)=={"name","description"},"Invalid Skill metadata")

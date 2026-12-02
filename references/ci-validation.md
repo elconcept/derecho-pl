@@ -5,13 +5,13 @@ Workflow `.github/workflows/regression.yml` jest uruchamiany bez filtrowania śc
 | Job | Zakres |
 |---|---|
 | Marketplace and skill contracts | Manifesty, tożsamość pluginów, składnia kodu i JSON/YAML, frontmatter, LOG.md |
-| Dokumenty | Oryginalne testy kontraktu, routing, evidence, bridge, PDF QA, podpisy, pakowanie, E2E |
-| Citation-grounding | Niezmieniony runner Node.js; NORMALIZACJA_CASES wskazuje tablicę producenta w doc-intel-contract-pl |
+| ocr-konwerter | Oryginalne testy kontraktu, routing, evidence, bridge, PDF QA, podpisy, pakowanie, E2E |
+| Citation-grounding | Runner Node.js; NORMALIZACJA_CASES wskazuje tablicę producenta w ocr-konwerter |
 | Zawiadomienie | Istniejące testy niezależności, kontraktu, skryptów i evali |
 
 ## E2E
 
-`plugins/model-document-converter/tests/test_grounding_e2e.py` bierze faktyczny syntetyczny PDF obrazowy bez warstwy tekstowej, przygotowuje rendery, przekazuje wcześniej znany odczyt/położenia z fixture jako wejście MODEL, dodaje niewidoczny tekst, wykonuje QA, stage i seal. Waliduje JSON odczytany z finalnego ZIP względem kontraktu 1.2.0, jego hash źródła, bloki i kotwicę, uruchamia oryginalny bridge i oryginalny CLI Node.js na cytacie prawdziwym oraz nieistniejącym. Porównuje też bajty raw oraz wygląd strony.
+`plugins/ocr-konwerter/tests/test_grounding_e2e.py` bierze faktyczny syntetyczny PDF obrazowy bez warstwy tekstowej, przygotowuje rendery, przekazuje wcześniej znany odczyt/położenia z fixture jako wejście MODEL, dodaje niewidoczny tekst, wykonuje QA, stage i seal. Waliduje JSON odczytany z finalnego ZIP względem kontraktu 1.2.0, jego hash źródła, bloki i kotwicę, uruchamia oryginalny bridge i oryginalny CLI Node.js na cytacie prawdziwym oraz nieistniejącym. Porównuje też bajty raw oraz wygląd strony.
 
 Test jest deterministyczny i nie wymaga sekretów. Obejmuje kompletną **mechaniczną** ścieżkę od PDF do weryfikatora. Nie jest testem niezależnej inferencji MODEL, automatycznego wyzwalania skilli w ChatGPT, autoryzacji MCP ani faktycznego zapisu na Drive. Te elementy wymagają osobnego środowiska hosta z uprawnieniami i zatwierdzonego zestawu ewaluacyjnego. Nie deklaruj ich jako PASS na podstawie tego CI.
 
@@ -36,7 +36,7 @@ Dobre praktyki (nie blokują CI):
 
 Pomiar jest wykonywany na pełnej treści UTF-8 ciała, bez obcinania białych znaków. Wiersze liczy Python splitlines (bez sztucznego wiersza za końcowym znakiem nowej linii), znaki liczy len, tokeny liczy tiktoken 0.12.0, jawne kodowanie o200k_base, encode_ordinary. To deterministyczny tokenizer referencyjny do audytu; nie twierdzimy, że jego wynik jest dokładnym licznikiem każdego modelu. Niedostępny tokenizer oznacza błąd walidacji, nie przybliżony pomiar.
 
-Walidator źródłowy: scripts/skill_limits.py; przenośna kopia w tools/skill_limits.py pluginu Dokumenty pozwala zachować samodzielny preflight wydania. Test CI sprawdza ich identyczność bajtową. Zależności: scripts/requirements-skill-audit.txt (kopia w tools/requirements-skill-audit.txt). Zestaw scripts/tests/test_skill_limits.py sprawdza granice, rzeczywiste kodowanie, wyłączenie frontmatter i nieblokujące ostrzeżenia.
+Walidator źródłowy: scripts/skill_limits.py; przenośna kopia w tools/skill_limits.py pluginu ocr-konwerter pozwala zachować samodzielny preflight wydania. Test CI sprawdza ich identyczność bajtową. Zależności: scripts/requirements-skill-audit.txt (kopia w tools/requirements-skill-audit.txt). Zestaw scripts/tests/test_skill_limits.py sprawdza granice, rzeczywiste kodowanie, wyłączenie frontmatter i nieblokujące ostrzeżenia.
 
 Uruchomienie lokalne z korzenia repo:
 
