@@ -1,0 +1,6 @@
+interface:
+  display_name: "Recenzja kontradyktoryjna"
+  short_description: "Cztery role weryfikują przekazane pismo"
+  default_prompt: "Uruchom $adversarial-review: Przeprowadź recenzję przekazanego pisma. Oddziel argumenty od ustaleń źródłowych."
+policy:
+  allow_implicit_invocation: true

@@ -228,3 +228,7 @@ teraz blokuje. Kto opiera automat na kodzie wyjścia, zobaczy więcej blokad.
 ## 2026-12-02 — uzupełnienie metadanych agenta (0.2.2)
 
 - Dodano `agents/openai.yaml` z nazwą wyświetlaną, krótkim opisem, promptem wskazującym rzeczywisty identyfikator skilla i `allow_implicit_invocation: true`. Uaktualniono w test-grounding.mjs wyłącznie nazwę producenta wspólnej tablicy normalizacji i ścieżki jej wyszukiwania do ocr-konwerter; logika weryfikacji cytowań i SKILL.md bez zmian.
+
+## 2026-12-07 – zgodność z limitem pakietu
+
+Szczegóły przeniesiono do linkowanego pliku w references; zasady pozostają dostępne przy odpowiednim kroku.

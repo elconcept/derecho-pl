@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ocena wyniku prawnego"
+  short_description: "Ocena przed przekazaniem pisma"
+  default_prompt: "Uruchom $ocena-outputu: Oceń przekazany wynik. Oddziel kontrole mechaniczne od merytorycznych."
+policy:
+  allow_implicit_invocation: true

@@ -10,3 +10,7 @@
 ## 2026-12-02 — uzupełnienie metadanych agenta (0.2.2)
 
 - Dodano `agents/openai.yaml` z nazwą wyświetlaną, krótkim opisem, promptem wskazującym rzeczywisty identyfikator skilla i `allow_implicit_invocation: true`. Zmieniono wyłącznie odwołanie do skilla `dokumenty` na `ocr-konwerter` w description. Pozostałe instrukcje i mechanizm routingu niezmienione.
+
+## 2026-12-07 – zgodność z limitem pakietu
+
+Szczegóły przeniesiono do linkowanego pliku w references; zasady pozostają dostępne przy odpowiednim kroku.

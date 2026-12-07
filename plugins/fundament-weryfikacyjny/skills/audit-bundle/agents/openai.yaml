@@ -1,0 +1,6 @@
+interface:
+  display_name: "Paczka audytowa"
+  short_description: "Zestaw artefaktów i sum SHA-256"
+  default_prompt: "Uruchom $audit-bundle: Złóż paczkę z przekazanych plików i wskaż brakujące elementy."
+policy:
+  allow_implicit_invocation: true
