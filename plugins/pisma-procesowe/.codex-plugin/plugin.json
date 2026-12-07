@@ -1,0 +1,29 @@
+{
+  "name": "pisma-procesowe",
+  "version": "0.1.0",
+  "description": "Pięć skilli do przygotowania, argumentacji i redakcji polskich pism procesowych.",
+  "author": {
+    "name": "Tomek Kaczmarczyk"
+  },
+  "interface": {
+    "displayName": "Pisma procesowe",
+    "shortDescription": "Pozwy i zażalenia",
+    "longDescription": "Pięć skilli do pracy nad polskimi pismami: pozew cywilny, zażalenie, subsumpcja, redakcja tekstu bez zmiany treści oraz kontrolowane poprawki DOCX. Bez wbudowanych konektorów MCP.",
+    "developerName": "Tomek Kaczmarczyk",
+    "category": "Legal",
+    "capabilities": [
+      "Projekt pozwu cywilnego",
+      "Projekt zażalenia",
+      "Weryfikowalna subsumpcja",
+      "Redakcja i kontrola treści",
+      "Word Track Changes"
+    ],
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg",
+    "defaultPrompt": [
+      "Przygotuj plan pozwu cywilnego i wskaż, czego brakuje przed redakcją.",
+      "Sprawdź subsumpcję argumentu i wskaż jego słabe ogniwa."
+    ]
+  },
+  "skills": "./skills"
+}

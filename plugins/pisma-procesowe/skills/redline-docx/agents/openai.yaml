@@ -1,0 +1,6 @@
+interface:
+  display_name: "Redline DOCX"
+  short_description: "Śledzone zmiany i kontrola dokumentu"
+  default_prompt: "Uruchom $redline-docx: Oceń plik DOCX i pokaż propozycje zmian przed naniesieniem śledzonych poprawek."
+policy:
+  allow_implicit_invocation: false

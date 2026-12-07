@@ -1,0 +1,6 @@
+interface:
+  display_name: "Zażalenie na postanowienie prokuratora"
+  short_description: "Projekt zażalenia i dobór scenariusza"
+  default_prompt: "Uruchom $zazalenie-na-postanowienie-prokuratora: Rozpoznaj scenariusz i przygotuj projekt zażalenia po weryfikacji podstaw."
+policy:
+  allow_implicit_invocation: false
