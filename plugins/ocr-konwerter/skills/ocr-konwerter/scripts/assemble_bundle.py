@@ -27,6 +27,8 @@ SAFE_ROLES = {"facility_contact", "survey_invitation", "facility_administration"
 FURNITURE_TYPES = {"header", "footer", "logo"}
 VISUAL_TYPES = {"signature", "signature_field", "stamp", "handwriting", "figure", "logo"}
 CONTENT_CONTRACT = "doc-intel-contract-1.2.0"
+DEFAULT_MARKDOWN_PROFILE = "tagged_pages"
+MARKDOWN_PROFILES = {"tagged_pages", "compact", "legacy_pages"}
 PROTECTED_ROLES = {
     "department", "encounter_time", "creation_time", "print_time", "export_time",
     "signature_time", "author", "signatory", "professional_id", "patient_id",
@@ -237,7 +239,7 @@ def validate_content(document, review, plan=None):
     require(set(decisions) == set(seen), "Review contains missing or extra block IDs")
     if any("facility_identity" in b.get("evidence_roles", []) for b in seen.values()):
         require(bool(included_facilities), "Markdown lost all facility identity")
-    require(review.get("md_profile", "compact") in {"compact", "legacy_pages"}, "Unknown Markdown profile")
+    markdown_profile(review)
     included = [bid for bid in seen if decisions[bid]["md_action"] == "include"]
     if "md_order" in review:
         order = review["md_order"]
@@ -296,12 +298,18 @@ def block_markdown(block):
     return "\n".join(parts)
 
 
+def markdown_profile(review):
+    profile = review.get("md_profile", DEFAULT_MARKDOWN_PROFILE)
+    require(isinstance(profile, str) and profile in MARKDOWN_PROFILES, "Unknown Markdown profile")
+    return profile
+
+
 def markdown(document, review):
     name = document["source"]["filename"]
     count = document["source"]["page_count"]
-    compact = review.get("md_profile", "compact") == "compact"
+    profile = markdown_profile(review)
     safe_name = re.sub(r"([\\`*_{}\[\]<>#])", r"\\\1", name)
-    output = [f"# {safe_name}\n\nStrony: {count}"] if compact else []
+    output = [f"# {safe_name}\n\nStrony: {count}"] if profile == "compact" else []
     by_id = {b["id"]:(p,b) for p in document["pages"] for b in p["blocks"]}
     order = review.get("md_order", [bid for bid in by_id if review["blocks"][bid]["md_action"] == "include"])
     entries = [(by_id[bid][0],by_id[bid][1]) for bid in order]
@@ -316,7 +324,12 @@ def markdown(document, review):
     for page, block in entries:
         number = page["page_number"]
         if number != previous:
-            output.append(f"[s. {number}]" if compact else f"==== {name} (Page {number}/{count}) ====")
+            tag = {
+                "tagged_pages": f"==< {name} (Page {number}/{count}) >==",
+                "compact": f"[s. {number}]",
+                "legacy_pages": f"==== {name} (Page {number}/{count}) ====",
+            }[profile]
+            output.append(tag)
             previous = number
         if block is not None:
             output.append(block_markdown(block))
@@ -420,7 +433,7 @@ def log_core(directory, document, review, plan, checks):
         "base_pdf_sha256": plan["source_sha256"],
         "document_sha256": content_hash(document),
         "layer_plan_sha256": content_hash(plan),
-        "md_profile": review.get("md_profile", "compact"),
+        "md_profile": markdown_profile(review),
         "review": review,
         **checks,
         "artifacts": artifacts,

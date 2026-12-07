@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ocr-konwerter",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Wierna konwersja dokumentów przez MODEL z kontrolą źródła, warstwy OCR i geometrii.",
   "author": {
     "name": "Michał Ptak"

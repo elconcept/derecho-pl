@@ -67,7 +67,7 @@ class ContentTests(unittest.TestCase):
         doc,ledger,plan=example()
         bundle.validate_content(doc,ledger,plan)
         md=bundle.markdown(doc,ledger)
-        self.assertTrue(md.startswith("# test.pdf\n\nStrony: 1\n\n[s. 1]"))
+        self.assertTrue(md.startswith("==< test.pdf (Page 1/1) >==\n\n"))
         self.assertNotIn("000 000 000",md)
         self.assertIn("2024-04-19 09:07",md)
         self.assertIn("Pole podpisu lekarza: puste",md)
@@ -130,7 +130,22 @@ class ContentTests(unittest.TestCase):
         plan["pages"].append({"page":2,"mode":"keep","expected_text":"","lines":[],"search_checks":[]})
         bind(doc,ledger,plan)
         bundle.validate_content(doc,ledger,plan)
-        self.assertIn("[s. 2]\n\n[Pusta strona.]",bundle.markdown(doc,ledger))
+        self.assertIn("==< test.pdf (Page 2/2) >==\n\n[Pusta strona.]",bundle.markdown(doc,ledger))
+
+    def test_explicit_markdown_profiles_preserve_earlier_formats(self):
+        doc,ledger,plan=example()
+        for profile, first in (
+            ("compact", "# test.pdf\n\nStrony: 1\n\n[s. 1]"),
+            ("legacy_pages", "==== test.pdf (Page 1/1) ===="),
+            ("tagged_pages", "==< test.pdf (Page 1/1) >=="),
+        ):
+            with self.subTest(profile=profile):
+                ledger["md_profile"] = profile
+                bundle.validate_content(doc,ledger,plan)
+                self.assertTrue(bundle.markdown(doc,ledger).startswith(first + "\n\n"))
+        ledger["md_profile"] = []
+        with self.assertRaisesRegex(bundle.BundleError, "Unknown Markdown profile"):
+            bundle.validate_content(doc,ledger,plan)
 
     def test_table_cells_preserve_relations_and_reject_missing_cell(self):
         doc,ledger,plan=example()

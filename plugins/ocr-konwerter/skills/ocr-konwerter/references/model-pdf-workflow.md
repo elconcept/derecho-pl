@@ -262,13 +262,13 @@ razem ze stopką. Oba końce deduplikacji muszą być niechronionymi elementami
 formy; chroniony wynik lub podpis nie może być jej celem.
 Nie twórz pustych etykiet „pominięto stopkę” w MD — decyzja należy do LOG.
 
-Domyślnie `md_profile: "compact"`: nazwa oryginału raz na początku, liczba stron
-i krótkie `[s. x]` przy treści. Zachowaj fizyczne przypisanie każdego wystąpienia,
-także przy reorganizacji analitycznej przez `review.md_order` — pełną permutację
-ID uwzględnionych bloków. Odsyłacz strony powraca przy każdej zmianie jej źródła;
-nie drukuj dekoracyjnego ID po akapicie. Każda strona ma reprezentację.
-`md_profile: "legacy_pages"` opcjonalnie przywraca
-`==== <original_filename> (Page x/y) ====`. Nie wybieraj go domyślnie.
+Domyślnie `md_profile: "tagged_pages"` zapisuje znacznik
+`==< dokument.pdf (Page x/y) >==`, gdzie x to numer fizycznej strony, a y to liczba
+stron oryginału. Zachowaj fizyczne przypisanie każdego wystąpienia, także przy
+reorganizacji przez `review.md_order` — pełną permutację ID uwzględnionych bloków.
+Znacznik powraca przy każdej zmianie strony źródłowej. Nie drukuj dekoracyjnego
+ID po akapicie. Każda strona ma reprezentację. Opcjonalne profile: `compact`
+(nazwa raz i `[s. x]`) i `legacy_pages` (`==== dokument.pdf (Page x/y) ====`).
 Proste tabele emituj jako GFM; HTML jest potrzebny dla scaleń lub relacji
 nagłówków, których GFM nie zachowuje. Nie dodawaj frontmatter, executive
 summary, wniosków ani raportu jakości. Publiczny JSON to oryginalny kontrakt 1.2.0 z płaskim blocks[], doc_id, source, gating i meta; zachowuje treść i bbox. Confidence MODEL ma wartość null. Stage/seal wyprowadzają i weryfikują go z roboczego document.json; decyzje procesu zostają w LOG.

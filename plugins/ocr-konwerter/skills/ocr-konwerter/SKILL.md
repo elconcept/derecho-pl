@@ -38,7 +38,8 @@ zatwierdzony tekst i sprawdzaja integralnosc. Nie uruchamiaj zadnego dawnego
 silnika OCR. Przed praca sprawdz podpisy oryginalu; zachowaj raw bajtowo.
 Roboczy `document.json` to ledger odczytu i geometrii MODEL. `scripts/normalize.py`
 przeksztalca go do oryginalnego kontraktu 1.2.0; stage/seal wydaja ten kontrakt,
-a nie robocza hierarchie stron. W LOG pozostaja hashe, decyzje i kontrole.
+a nie robocza hierarchie stron. Markdown domyslnie oznacza strony fizyczne
+tagiem `==< nazwa.pdf (Page x/y) >==`. W LOG pozostaja hashe, decyzje i kontrole.
 Nie wymyslaj confidence: MODEL ma null, a oryginalna kolejka przegladu pozostaje.
 Przy niepewnosci odczytu pokaz region i rozstrzygnij z uzytkownikiem. Nie finalizuj
 bundle bez pelnego QA i zamknietych pytan. [Dostawa Drive](references/google-drive.md).

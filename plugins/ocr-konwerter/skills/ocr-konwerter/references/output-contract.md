@@ -107,31 +107,27 @@ górne/dolne wierną postać. Formatowanie nie zmienia wartości ani jednostki.
 
 ## 4. Zwięzły Markdown i przypisanie do stron
 
-Domyślny `review.md_profile` to `compact`. Nazwa źródła występuje raz,
-następnie liczba stron i krótkie odsyłacze:
+Domyślny `review.md_profile` to `tagged_pages`. Wstaw osobny wiersz z nazwą
+oryginału, numerem fizycznej strony i liczbą stron:
 
 ```markdown
-# dokument.pdf
-
-Strony: 2
-
-[s. 1]
+==< dokument.pdf (Page 1/2) >==
 
 Treść z pierwszej fizycznej strony.
 
-[s. 2]
+==< dokument.pdf (Page 2/2) >==
 
 Treść z drugiej fizycznej strony.
 ```
 
-Nowsze polecenie użytkownika wprost zastępuje wcześniejszy obowiązek pełnego
-tagu przy każdej stronie. `md_profile: "legacy_pages"` pozostaje opcją i emituje
-`==== <original_filename> (Page x/y) ====`. Nie ustawiaj go domyślnie.
+Dla zgodności ze starszymi eksportami pozostają opcje: `compact` (nazwa źródła
+i liczba stron w nagłówku, odsyłacze `[s. x]`) oraz `legacy_pages`
+(`==== dokument.pdf (Page x/y) ====`, bez nawiasów ostrych).
 
 Domyślnie bloki zachowują kolejność stron i `order`. Opcjonalne `review.md_order`
 to dokładna permutacja **wszystkich i tylko uwzględnionych** ID bloków:
 umożliwia reorganizację analityczną bez zmiany źródłowej strony, tekstu ani JSON.
-Przy każdej zmianie strony źródłowej renderer ponawia `[s. x]`; ten sam numer
+Przy każdej zmianie strony źródłowej renderer ponawia znacznik wybranego profilu; ten sam numer
 może wystąpić ponownie. Nie dopisuj ID do każdego akapitu ani nowych wniosków.
 Każda strona bez uwzględnionych bloków nadal otrzymuje odsyłacz; tylko naprawdę
 pusta strona otrzymuje `[Pusta strona.]`. Przy reorganizacji takie strony są

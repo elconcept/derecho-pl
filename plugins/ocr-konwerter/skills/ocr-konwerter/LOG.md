@@ -139,3 +139,9 @@ Licencja i atrybucja oryginalu: LICENSE i references/atrybucja-upstream.md.
 ## 2026-12-02 — odnośniki archiwalne
 
 - W wyżej przytoczonych kopiach dawnych README zamieniono wyłącznie względne adresy odsyłaczy na adresy przypięte do pierwotnego commitu 77256608cb9de604c0ef134f87b2b6ceacec00bf. Dosłowna treść źródłowa jest dostępna w tym commicie. Zapobiega to fałszywym błędom preflight po przeniesieniu dokumentacji; nie zmieniono reguł sprawdzania linków.
+
+
+## 2026-12-07 — znaczniki stron w Markdown (0.3.2)
+
+- Domyślny profil `tagged_pages` emituje `==< dokument.pdf (Page x/y) >==` z nazwą źródła i numerem strony fizycznej. Zachowano opcjonalne `compact` i `legacy_pages`, reguły reorganizacji oraz oznaczanie pustych stron.
+- Bez zmian w kontrakcie JSON 1.2.0, mechanice OCR i bramkach PDF. Testy obejmują składnię trzech profili i plik z finalnego ZIP-a.

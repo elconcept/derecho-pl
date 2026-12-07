@@ -275,7 +275,7 @@ class AuditAcceptanceTests(unittest.TestCase):
         bundle.validate_content(doc,review,plan)
         md=bundle.markdown(doc,review)
         self.assertLess(md.index("Podpis"),md.index("Data wydruku"))
-        self.assertIn("[s. 1]",md)
+        self.assertIn("==< test.pdf (Page 1/1) >==",md)
         review["md_order"].pop()
         with self.assertRaisesRegex(bundle.BundleError,"permutation"):bundle.validate_content(doc,review,plan)
 

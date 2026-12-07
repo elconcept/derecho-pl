@@ -103,7 +103,9 @@ class ScanGroundingE2E(unittest.TestCase):
                                                      "synthetic.json", "LOG.md", "raw/synthetic.pdf"})
                 self.assertEqual(z.read("raw/synthetic.pdf"), raw)
                 public = json.loads(z.read("synthetic.json"))
-                self.assertIn(POLISH, z.read("synthetic.md").decode("utf-8"))
+                md = z.read("synthetic.md").decode("utf-8")
+                self.assertTrue(md.startswith("==< synthetic.pdf (Page 1/1) >==\n\n"))
+                self.assertIn(POLISH, md)
                 self.assertEqual(z.read("synthetic_searchable.pdf"), searchable.read_bytes())
 
             # Validate precisely the exported JSON, not an independently built
