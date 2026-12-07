@@ -1,0 +1,6 @@
+interface:
+  display_name: "Marko recenzent"
+  short_description: "Surowa recenzja redakcyjna tekstu"
+  default_prompt: "Uruchom $marko-recenzent: Zrecenzuj wskazany tekst. Podaj werdykt oraz zarzuty z kotwicami, bez przepisywania."
+policy:
+  allow_implicit_invocation: false

@@ -8,7 +8,7 @@ Marketplace pluginów do pracy prawnej i konwersji dokumentów w ChatGPT i Codex
 |---|---|---|
 | [ocr-konwerter](plugins/ocr-konwerter) | 0.3.2 | Odczyt wizualny PDF i obrazów, przeszukiwalny PDF, Markdown, JSON z geometrią źródła, LOG i oryginał |
 | [Zawiadomienie o przestępstwie](plugins/zawiadomienie-o-przestepstwie) | 1.0.0 | Relacja pokrzywdzonego i zawiadomienie; relacje w repo `elconcept/legal` |
-| [Fundament weryfikacyjny](plugins/fundament-weryfikacyjny) | 0.2.2 | Ocena wejścia, routing pracy prawnej, weryfikacja cytowań i atak przeciwnika |
+| [Fundament weryfikacyjny](plugins/fundament-weryfikacyjny) | 0.2.4 | Ocena wejścia, routing pracy prawnej, weryfikacja cytowań, atak przeciwnika i [recenzja Marko](plugins/fundament-weryfikacyjny/skills/marko-recenzent/SKILL.md) |
 
 ## Import do ChatGPT
 
