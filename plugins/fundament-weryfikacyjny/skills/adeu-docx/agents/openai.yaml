@@ -1,0 +1,4 @@
+interface:
+  display_name: "adeu-docx"
+  short_description: "Śledzone zmiany i komentarze w plikach DOCX"
+  default_prompt: "Uruchom $adeu-docx: zastosuj zatwierdzone poprawki jako natywne zmiany śledzone w Wordzie."

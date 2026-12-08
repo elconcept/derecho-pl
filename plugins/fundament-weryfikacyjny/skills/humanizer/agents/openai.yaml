@@ -1,0 +1,6 @@
+interface:
+  display_name: "humanizer"
+  short_description: "Redakcja tekstu bez zmiany faktów"
+  default_prompt: "Uruchom $humanizer: Zredaguj tekst bez zmiany treści. Sprawdź wartości, cytaty i siłę twierdzeń."
+policy:
+  allow_implicit_invocation: false

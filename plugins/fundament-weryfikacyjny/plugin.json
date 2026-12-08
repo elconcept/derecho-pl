@@ -11,7 +11,10 @@
           "Ocena wystarczalności wejścia",
           "Identyfikacja luk i premis prawnych",
           "Pytania uzupełniające",
-          "Szkielet karty zlecenia"
+          "Szkielet karty zlecenia",
+          "Weryfikowalna subsumpcja",
+          "Redakcja tekstu bez zmiany treści",
+          "Word Track Changes"
         ],
         "category": "Legal",
         "composerIcon": "./assets/icon.svg",
@@ -22,11 +25,11 @@
         "developerName": "Tomek Kaczmarczyk",
         "displayName": "Fundament weryfikacyjny",
         "logo": "./assets/logo-light.svg",
-        "longDescription": "Metodologiczny fundament kontroli jakości pracy prawnej. Pierwszy skill ocenia kompletność zlecenia, identyfikuje luki, oddziela twierdzenia prawne od faktów, formułuje pytania i przygotowuje kartę zlecenia. Nie zastępuje analizy prawa ani weryfikacji w źródłach. Nie zawiera własnych konektorów MCP.",
+        "longDescription": "Metodologiczny fundament kontroli jakości pracy prawnej. Pierwszy skill ocenia kompletność zlecenia, identyfikuje luki, oddziela twierdzenia prawne od faktów, formułuje pytania i przygotowuje kartę zlecenia. Nie zastępuje analizy prawa ani weryfikacji w źródłach. Zawiera też subsumpcję, humanizer i adeu-docx. Nie zawiera własnych konektorów MCP.",
         "shortDescription": "Weryfikacja wejścia prawnego"
       }
     }
   },
   "name": "fundament-weryfikacyjny",
-  "version": "0.2.4"
+  "version": "0.2.5"
 }
