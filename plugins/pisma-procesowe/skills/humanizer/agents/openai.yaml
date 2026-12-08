@@ -1,5 +1,5 @@
 interface:
-  display_name: "Humanizer"
+  display_name: "humanizer"
   short_description: "Redakcja tekstu bez zmiany faktów"
   default_prompt: "Uruchom $humanizer: Zredaguj tekst bez zmiany treści. Sprawdź wartości, cytaty i siłę twierdzeń."
 policy:

@@ -1,5 +1,5 @@
 interface:
-  display_name: "Ekstraktor cytatów"
+  display_name: "ekstraktor-cytatow"
   short_description: "Lista cytatów do weryfikacji"
   default_prompt: "Uruchom $ekstraktor-cytatow: Wydobądź z przekazanego pisma przepisy, sygnatury i identyfikatory źródeł."
 policy:

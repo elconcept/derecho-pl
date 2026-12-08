@@ -1,5 +1,5 @@
 interface:
-  display_name: "Symetria"
+  display_name: "symetria"
   short_description: "Kontrola symetrii odpowiedzi prawnych"
   default_prompt: "Sprawdź symetrię projektu odpowiedzi prawnej przed wysłaniem."
 policy:

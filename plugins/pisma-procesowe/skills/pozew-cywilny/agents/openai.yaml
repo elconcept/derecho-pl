@@ -1,5 +1,5 @@
 interface:
-  display_name: "Pozew cywilny"
+  display_name: "pozew-cywilny"
   short_description: "Projekt pozwu i weryfikacja przesłanek"
   default_prompt: "Uruchom $pozew-cywilny: Ustal brakujące dane i przygotuj projekt pozwu z weryfikowalną argumentacją."
 policy:

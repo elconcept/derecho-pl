@@ -1,5 +1,5 @@
 interface:
-  display_name: "Subsumpcja"
+  display_name: "subsumpcja"
   short_description: "Norma, fakty, wniosek i słabe ogniwa"
   default_prompt: "Uruchom $subsumpcja: Przypisz fakty do przesłanek normy i wskaż luki dowodowe oraz interpretacyjne."
 policy:

@@ -1,5 +1,5 @@
 interface:
-  display_name: "Pierwsze wrażenie sędziego"
+  display_name: "pierwsze-wrazenie-sedziego"
   short_description: "Odczyt pisma bez dodatkowego kontekstu"
   default_prompt: "Uruchom $pierwsze-wrazenie-sedziego: Przeczytaj pismo jak sędzia, który widzi je pierwszy raz. Nie korzystaj z informacji spoza pisma."
 policy:

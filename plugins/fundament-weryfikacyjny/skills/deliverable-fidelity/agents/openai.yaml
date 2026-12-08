@@ -1,5 +1,5 @@
 interface:
-  display_name: "Wierność dokumentu"
+  display_name: "deliverable-fidelity"
   short_description: "Porównanie dokumentu z uzgodnioną treścią"
   default_prompt: "Uruchom $deliverable-fidelity: Sprawdź, czy dokument zachował uzgodnione sekcje, treść, cytaty i wymagania."
 policy:
