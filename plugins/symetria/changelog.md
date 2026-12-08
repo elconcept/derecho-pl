@@ -79,3 +79,9 @@ Dodana sekcja (pełne brzmienie):
 ### 8. Zakres weryfikacji
 
 Porównanie Git blob SHA skopiowanych plików ze źródłem pozwala potwierdzić integralność bez porównywania interpretacji. Niezależny sędzia wymaga osobnego, działającego połączenia MCP; plugin nie deklaruje równoważności kontroli heurystycznej z wynikiem Vertex. Wyniki testów źródłowych z dokumentacji nie są nowym pomiarem integracji ChatGPT.com.
+
+### 9. Niezależna walidacja i dystrybucja skilla
+
+**BYŁO:** wspólne CI walidowało manifest i limity skilla, lecz nie uruchamiało testów adaptera `symetria` ani nie pakowało jego plików. **MA BYĆ:** nowy workflow `.github/workflows/symetria.yml` uruchamiający osobno kontrolę manifestu, limity i metadane skilla, 25 identyfikatorów Git blob z powyższej tabeli, zgodność instrukcji i RULES.md, oryginalne testy heurystyki, pakowanie dokładnych śledzonych plików skilla do `skill.zip` i testy adaptera na rozpakowanym archiwum. **UZASADNIENIE:** techniczna weryfikacja przenośności i dystrybucji ChatGPT.com; nie modyfikuje innych pluginów, wspólnego CI, oryginalnego kodu ani kryteriów merytorycznych. ZIP nie zawiera `.env` ani rejestracji MCP. Testy nie zastępują rzeczywistej kontroli Vertex ani importu w ChatGPT.com.
+
+Pierwszy przebieg wspólnego CI ([48062839541](https://github.com/elconcept/derecho-pl/actions/runs/48062839541)): manifest symetrii PASS, 132 znaki opisu, 30 wierszy treści, 1726 tokenów, brak błędów i ostrzeżeń walidacji skilla. Niezależna od Symetrii przyczyna czerwonego CI: skill `zawiadomienie-o-przestepstwie` (5767/5000 tokenów). Bez zmian w tym pluginie.

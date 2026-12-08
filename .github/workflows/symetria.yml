@@ -1,0 +1,105 @@
+name: Symetria - adapter and skill package
+
+on:
+  push:
+    paths:
+      - 'plugins/symetria/**'
+      - '.github/workflows/symetria.yml'
+      - 'scripts/skill_limits.py'
+      - 'scripts/requirements-skill-audit.txt'
+      - 'scripts/check-marketplace.mjs'
+      - '.agents/plugins/marketplace.json'
+  pull_request:
+    paths:
+      - 'plugins/symetria/**'
+      - '.github/workflows/symetria.yml'
+      - 'scripts/skill_limits.py'
+      - 'scripts/requirements-skill-audit.txt'
+      - 'scripts/check-marketplace.mjs'
+      - '.agents/plugins/marketplace.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  symetria:
+    name: Symetria - integrity, regressions, adapter and ZIP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install test dependencies
+        run: python -m pip install pytest==8.4.2 -r scripts/requirements-skill-audit.txt
+      - name: Marketplace manifest checks
+        run: node scripts/check-marketplace.mjs
+      - name: Validate skill and verify original Git blobs
+        run: |
+          python - <<'PY'
+          import hashlib
+          import re
+          from pathlib import Path
+          import sys
+          import yaml
+
+          sys.path.insert(0, "scripts")
+          from skill_limits import inspect_skill
+
+          plugin = Path("plugins/symetria")
+          skill = plugin / "skills/symetria"
+          upstream = skill / "references/upstream"
+          source = (upstream / "docs/INSTRUKCJA_CZATU.md").read_bytes()
+          body = (skill / "SKILL.md").read_bytes()
+          assert body.endswith(source), "Original instructions changed"
+          assert (skill / "RULES.md").read_bytes() == source, "RULES.md differs from original"
+          meta, report = inspect_skill(body.decode("utf-8"), "symetria")
+          assert set(meta) == {"name", "description"}, meta
+          assert not report["hard_failures"], report
+          agent = yaml.safe_load((skill / "agents/openai.yaml").read_text(encoding="utf-8"))
+          assert agent["policy"]["products"] == ["CHAT"]
+          assert agent["policy"]["allow_implicit_invocation"] is True
+          assert (skill / "LOG.md").stat().st_size
+          expected = dict(re.findall(
+              r"^\| `([^\n`]+)` \| `skills/symetria/references/upstream/[^\n`]+` \| `([a-f0-9]{40})` \| 1:1 \|$",
+              (plugin / "changelog.md").read_text(encoding="utf-8"), flags=re.M,
+          ))
+          actual = {}
+          for path in sorted(upstream.rglob("*")):
+              if path.is_file():
+                  data = path.read_bytes()
+                  actual[path.relative_to(upstream).as_posix()] = hashlib.sha1(
+                      f"blob {len(data)}\0".encode("ascii") + data
+                  ).hexdigest()
+          assert len(expected) == 25, expected
+          assert actual == expected, "Source file inventory or contents differ"
+          print(f"PASS {len(actual)}/25 Git blob hashes; original instructions unchanged")
+          print(report)
+          PY
+      - name: Run original heuristic regressions
+        run: |
+          export PYTHONPATH="$GITHUB_WORKSPACE/plugins/symetria/skills/symetria/references/upstream/src"
+          python -m pytest -q plugins/symetria/skills/symetria/references/upstream/tests/test_core.py
+      - name: Package exact tracked skill files
+        run: |
+          git archive --format=zip --output="$RUNNER_TEMP/skill.zip" HEAD:plugins/symetria/skills symetria
+          unzip -q "$RUNNER_TEMP/skill.zip" -d "$RUNNER_TEMP/symetria-unpacked"
+      - name: Run adapter tests from unpacked skill
+        run: python -m unittest discover -s "$RUNNER_TEMP/symetria-unpacked/symetria/tests" -v
+      - name: Publish skill.zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: symetria-skill
+          path: ${{ runner.temp }}/skill.zip
+          if-no-files-found: error
