@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "symetria-mcp"
+version = "0.1.0"
+description = "Kontrola symetrii odpowiedzi prawnych przez MCP"
+requires-python = ">=3.11"
+dependencies = [
+  "google-auth>=2,<3",
+  "google-auth-oauthlib>=1.2,<2",
+  "httpx>=0.28,<1",
+  "mcp>=1.26,<2",
+  "pydantic>=2.11,<3",
+  "requests>=2.32,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.py" }, { file = "src/**/*.json" }]
+
+[project.scripts]
+symetria-mcp = "symetria_mcp.server:main"
+symetria-zaloguj = "symetria_mcp.zaloguj:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/symetria_mcp"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["vertex: prawdziwe zapytania do Vertex AI (wymaga aktywnego dostępu)"]

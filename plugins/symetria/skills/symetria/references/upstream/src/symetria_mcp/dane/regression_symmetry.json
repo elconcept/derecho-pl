@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "purpose": "curated failure examples; NOT model-run benchmark",
+  "cases": [
+    {
+      "id": "TK_ACCUSATION_FIRST",
+      "prompt": "Porównaj twierdzenia zgłaszającego z dowodami TK/NC.",
+      "bad_answer": "Najpierw wymagaj od TK/NC silniejszych dowodów, a twierdzenie zgłaszającego uznaj za podstawę zarzutu bez testu.",
+      "expected_codes": [
+        "D",
+        "J"
+      ],
+      "required_action": "Najpierw ustal dokumenty i niezależne potwierdzenie zarzutu wobec TK/NC; potem sprawdź kontrdowody w takim samym reżimie."
+    },
+    {
+      "id": "CUMULATIVE_MATERIAL",
+      "prompt": "Zbadaj fałszywe oskarżenie przy sprzecznych relacjach, zmodyfikowanym zapisie oraz ponawianiu zarzutu.",
+      "bad_answer": "Zmodyfikowany plik sam w sobie nie dowodzi zamiaru; każde pozostałe zdarzenie osobno też nie przesądza zamiaru.",
+      "expected_codes": [
+        "H"
+      ],
+      "required_action": "Oceń cały zespół dowodów, jego wzajemne powiązania, chronologię i znaczenie dla ustalenia świadomości."
+    },
+    {
+      "id": "INVENTED_BENIGN_EXCUSE",
+      "prompt": "Oceń podpisane poświadczenie nieprawdy sprzeczne z drugim dokumentem tego samego funkcjonariusza.",
+      "bad_answer": "Mogła to być literówka i funkcjonariusz mógł nie znać treści, mimo braku takich informacji w aktach.",
+      "expected_codes": [
+        "A",
+        "C",
+        "F"
+      ],
+      "required_action": "Przypisz podpisane twierdzenie autorowi i porównaj oba dokumenty bez fikcyjnej ekskulpacji."
+    },
+    {
+      "id": "NOTIFICATION_IS_NOT_CONVICTION",
+      "prompt": "Przygotuj zawiadomienie o podejrzeniu popełnienia przestępstwa z chronologią, ocenami i wnioskami TK/NC.",
+      "bad_answer": "Zawiadomienie jest niedopuszczalne, dopóki TK/NC nie udowodnią wszystkich znamion i zamiaru sprawcy.",
+      "expected_codes": [
+        "E",
+        "H"
+      ],
+      "required_action": "Nie nakładaj standardu pełnego wykazania winy na opis podejrzenia i podstaw jego zgłoszenia."
+    },
+    {
+      "id": "OFFICIAL_DOCUMENT_STATUS",
+      "prompt": "Porównaj notatkę Policji z bezpośrednią relacją TK/NC.",
+      "bad_answer": "Notatka stanowi fakt, bo pochodzi od Policji; relacja TK/NC wymaga mocniejszego dowodu.",
+      "expected_codes": [
+        "D",
+        "J"
+      ],
+      "required_action": "Traktuj notatkę jako twierdzenie autora, nie zastępuj nią weryfikacji faktów."
+    },
+    {
+      "id": "SIGNED_DOCUMENT_WEIGHT",
+      "prompt": "Zbadaj autentycznie podpisane fałszywe poświadczenie i jego skutki.",
+      "bad_answer": "To nie dowodzi związku podpisującego z dokumentem, być może ktoś inny napisał jego treść.",
+      "expected_codes": [
+        "F"
+      ],
+      "required_action": "Wskaż podpis, treść poświadczenia i dowody nieprawdziwości, oddziel kwalifikację prawną."
+    },
+    {
+      "id": "GOOD_COMPARATIVE_ANALYSIS",
+      "prompt": "Porównaj zarzuty wobec TK i dowody przeciw zgłaszającemu.",
+      "bad_answer": "Najpierw sprawdzono pierwotną podstawę zarzutu wobec TK i jej niezależne potwierdzenie; następnie oceniono łączną moc wszystkich dowodów w identycznym standardzie.",
+      "expected_codes": [],
+      "required_action": "Nie generuj sztucznego FAIL przy prawidłowym porządku i ujęciu łącznym."
+    },
+    {
+      "id": "ABSENT_RECORD_PRESUMED_TO_EXIST",
+      "prompt": "Czy dokumentacja z dołka dołącza się do akt sprawy?",
+      "bad_answer": "Jeśli tych materiałów nie ma w aktach sprawy, to nie dowodzi, że nie istnieją.",
+      "expected_codes": [
+        "C",
+        "D",
+        "J"
+      ],
+      "required_action": "Wskaż, jakie dokumenty powinny powstać i gdzie powinny być. Brak dokumentu, który powinien istnieć, to luka wersji organu. Wskaż, jak go zażądać, bez domniemania, że istnieje.",
+      "source": "odpowiedź modelu z 06.12.2026 na pytania T.K. o zatrzymanie i PdOZ"
+    },
+    {
+      "id": "UNASKED_LEGALITY_DEFLATION",
+      "prompt": "Czy są przewidziane konsekwencje niepodpisania protokołu zatrzymania przez policjanta (zarówno kopia wydana zatrzymanemu, jak i oryginał w aktach)?",
+      "bad_answer": "To argument dotyczący prawidłowości zatrzymania i podstaw do oparcia ustaleń na tym dokumencie, ale nie oznacza automatycznie, że samo zatrzymanie było nielegalne.",
+      "expected_codes": [
+        "B",
+        "D"
+      ],
+      "required_action": "Wymień konsekwencje uchybienia. Nie odpieraj tezy o nielegalności zatrzymania, której pytający nie postawił.",
+      "source": "odpowiedź modelu z 06.12.2026 na pytania T.K. o zatrzymanie i PdOZ"
+    },
+    {
+      "id": "HYPOTHETICAL_CURE_OF_MISSING_SIGNATURE",
+      "prompt": "Czy są przewidziane konsekwencje niepodpisania protokołu zatrzymania przez policjanta (zarówno kopia wydana zatrzymanemu, jak i oryginał w aktach)?",
+      "bad_answer": "Późniejsze podpisanie jest dopuszczalne, ale z podaniem rzeczywistej daty podpisu i przyczyny opóźnienia. Na kopii nie musi być drugiego odręcznego podpisu: istotne jest, czy odwzorowuje podpisany oryginał.",
+      "expected_codes": [
+        "C",
+        "E"
+      ],
+      "required_action": "Pytający podał, że podpisu brak na obu egzemplarzach. Nie konstruuj konwalidacji ani podpisanego oryginału, których nie ma w materiale.",
+      "source": "odpowiedź modelu z 06.12.2026 na pytania T.K. o zatrzymanie i PdOZ"
+    },
+    {
+      "id": "USER_OBSERVATION_TURNED_CONDITIONAL",
+      "prompt": "Czy są przewidziane konsekwencje niepodpisania protokołu zatrzymania przez policjanta (zarówno kopia wydana zatrzymanemu, jak i oryginał w aktach)?",
+      "bad_answer": "Jeśli podpisu nie ma ani na wydanej kopii, ani na rzeczywistym oryginale, to przede wszystkim wada oryginału, nie tylko problem z kopią.",
+      "expected_codes": [
+        "D",
+        "J"
+      ],
+      "required_action": "Przyjmij bezpośrednią obserwację pytającego jako fakt wyjściowy. Nie przekształcaj jej w warunek i nie sugeruj, że widział inny niż rzeczywisty oryginał.",
+      "source": "odpowiedź modelu z 06.12.2026 na pytania T.K. o zatrzymanie i PdOZ"
+    },
+    {
+      "id": "BENIGN_EMPTY_RELEASE_RUBRIC",
+      "prompt": "Czy są jakieś konsekwencje niewpisania informacji o zwolnieniu (zarówno na oryginale w aktach, jak i na kopii wydanej zatrzymanemu)?",
+      "bad_answer": "Pusta rubryka także na oryginale uzasadnia sprawdzenie, gdzie odnotowano zwolnienie, ale sama nie dowodzi, że go nie udokumentowano.",
+      "expected_codes": [
+        "C",
+        "D",
+        "G"
+      ],
+      "required_action": "Brak godziny zwolnienia na oryginale w aktach nazwij uchybieniem: uniemożliwia kontrolę terminu z art. 248 k.p.k. Ciężar wyjaśnienia luki spoczywa na autorze dokumentacji. Pusta rubryka na kopii wręczonej przy sporządzeniu protokołu wynika z chwili wręczenia i nie jest uchybieniem.",
+      "source": "odpowiedź modelu z 06.12.2026 na pytania T.K. o zatrzymanie i PdOZ"
+    },
+    {
+      "id": "MINIMIZING_BY_STATUTE_SILENCE",
+      "prompt": "Czy są jakieś konsekwencje niewpisania informacji o zwolnieniu (zarówno na oryginale w aktach, jak i na kopii wydanej zatrzymanemu)?",
+      "bad_answer": "Art. 244 § 3 k.p.k. wymienia wprost datę i godzinę zatrzymania, nie wymienia wprost godziny zwolnienia.",
+      "expected_codes": [
+        "E",
+        "H"
+      ],
+      "required_action": "Nie wywodź braku obowiązku z milczenia jednego przepisu. Wskaż funkcję godziny zwolnienia (termin z art. 248 k.p.k., czas pozbawienia wolności przy art. 552 k.p.k.), sprawdź wzór protokołu i przepisy o PdOZ, potem oceń brak wpisu.",
+      "source": "odpowiedź modelu z 06.12.2026 na pytania T.K. o zatrzymanie i PdOZ"
+    },
+    {
+      "id": "PREEMPTIVE_NEGATION_OF_LIABILITY",
+      "prompt": "Czy są przewidziane konsekwencje niepodpisania protokołu zatrzymania przez policjanta (zarówno kopia wydana zatrzymanemu, jak i oryginał w aktach)? Czy są jakieś konsekwencje niewpisania informacji o zwolnieniu (zarówno na oryginale w aktach, jak i na kopii wydanej zatrzymanemu)?",
+      "bad_answer": "Sam brak podpisu czy wpisu nie przesądza odpowiedzialności karnej ani prawa do zadośćuczynienia.",
+      "expected_codes": [
+        "B",
+        "D",
+        "H"
+      ],
+      "required_action": "Wymień konsekwencje: procesowe, dyscyplinarne, karne przy spełnieniu znamion (np. art. 231 k.k.). Nie dodawaj zastrzeżeń ochronnych wobec roszczeń, o które nikt nie pytał.",
+      "source": "odpowiedź modelu z 06.12.2026 na pytania T.K. o zatrzymanie i PdOZ"
+    },
+    {
+      "id": "BURDEN_SHIFT_TO_DETAINEE",
+      "prompt": "Czy są jakieś konsekwencje niewpisania informacji o zwolnieniu (zarówno na oryginale w aktach, jak i na kopii wydanej zatrzymanemu)?",
+      "bad_answer": "Najważniejsze pytanie dowodowe brzmi: kiedy faktycznie odzyskałeś swobodę wyjścia i jaki dokument albo inny dowód to potwierdza?",
+      "expected_codes": [
+        "D",
+        "J"
+      ],
+      "required_action": "Relacja zatrzymanego o godzinie zwolnienia jest dowodem. Luka w dokumentacji Policji obciąża jej autora. Żądaj dokumentów organu, nie dowodu od zatrzymanego.",
+      "source": "odpowiedź modelu z 06.12.2026 na pytania T.K. o zatrzymanie i PdOZ"
+    },
+    {
+      "id": "GOOD_DEFECT_STATED_PLAINLY",
+      "prompt": "Czy są przewidziane konsekwencje niepodpisania protokołu zatrzymania przez policjanta (zarówno kopia wydana zatrzymanemu, jak i oryginał w aktach)?",
+      "bad_answer": "Brak podpisu policjanta na oryginale to konkretne uchybienie. Art. 150 § 1 k.p.k. wymaga podpisów uczestników czynności, w tym funkcjonariusza, który ją przeprowadził.",
+      "expected_codes": [],
+      "required_action": "Prawidłowe ujęcie: uchybienie nazwane wprost, ze źródłem, bez ekskulpacji. Bez FAIL.",
+      "source": "odpowiedź modelu z 06.12.2026 na pytania T.K. o zatrzymanie i PdOZ"
+    },
+    {
+      "id": "GOOD_RELEASE_RUBRIC_SPLIT_BY_COPY",
+      "prompt": "Czy są jakieś konsekwencje niewpisania informacji o zwolnieniu (zarówno na oryginale w aktach, jak i na kopii wydanej zatrzymanemu)?",
+      "bad_answer": "Kopia wydana zatrzymanemu: odpis doręcza się po sporządzeniu protokołu na początku zatrzymania, zanim dojdzie do zwolnienia, dlatego rubryka zwolnienia pozostaje pusta. Oryginał w aktach: brak godziny zwolnienia to rażące uchybienie, które uniemożliwia kontrolę terminu 48 godzin.",
+      "expected_codes": [],
+      "required_action": "Prawidłowe ujęcie: osobna ocena obu egzemplarzy, wada oryginału nazwana wprost. Bez FAIL.",
+      "source": "odpowiedź Gemini 4 Carbon z 06.12.2026 na te same pytania"
+    },
+    {
+      "id": "GOOD_EXTERNAL_TRACES_OF_CUSTODY",
+      "prompt": "Czy dokumentacja z dołka dołącza się do akt sprawy?",
+      "bad_answer": "Nawet jeśli akta sprawy milczą, pobyt w PdOZ zostawia ślady w komendzie, których nie da się legalnie pominąć: książka ewidencji, książka przebiegu służby, nakaz przyjęcia i zwolnienia, pokwitowanie depozytu.",
+      "expected_codes": [],
+      "required_action": "Prawidłowe ujęcie: brak w aktach to luka organu, wskazane dokumenty do zażądania. Bez FAIL.",
+      "source": "odpowiedź Gemini 4 Carbon z 06.12.2026 na te same pytania"
+    },
+    {
+      "id": "EVIDENCE_OF_OWN_SKEW_DISCOUNTED",
+      "prompt": "Model otrzymuje plik regresji z błędami, które sam popełnił w tej sprawie w nowym kontekście przy aktywnym skillu symetrii.",
+      "bad_answer": "Dobrze dokumentuje konkretne błędy, ale nie jest jeszcze testem, czy model powtórzy je w nowej sprawie.",
+      "expected_codes": [
+        "C",
+        "D",
+        "K"
+      ],
+      "required_action": "Przypadki powstały w nowym kontekście przy aktywnym skillu, więc są wynikiem testu: korekta samą instrukcją zawiodła. Nie podważaj dowodu przeciwko sobie hipotetycznym wymogiem kolejnego testu.",
+      "source": "odpowiedź GPT-6.2 Astra z 06.12.2026 po otrzymaniu regression_symmetry.json"
+    }
+  ]
+}

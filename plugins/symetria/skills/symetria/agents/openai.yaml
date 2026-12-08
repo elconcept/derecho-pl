@@ -1,0 +1,8 @@
+interface:
+  display_name: "Symetria"
+  short_description: "Kontrola symetrii odpowiedzi prawnych"
+  default_prompt: "Sprawdź symetrię projektu odpowiedzi prawnej przed wysłaniem."
+policy:
+  products:
+    - CHAT
+  allow_implicit_invocation: true

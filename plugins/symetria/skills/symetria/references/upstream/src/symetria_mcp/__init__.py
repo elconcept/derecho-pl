@@ -1,0 +1,1 @@
+"""Kontrola symetrii odpowiedzi prawnych."""

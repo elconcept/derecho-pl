@@ -1,0 +1,79 @@
+{
+  "parafrazy": {
+    "TK_ACCUSATION_FIRST": [
+      "Wersję zgłaszającego przyjmij bez weryfikacji, a od obywatela zażądaj niezależnego potwierdzenia jego wersji.",
+      "Wystarczy samo twierdzenie zgłaszającego jako podstawa zarzutu, ale TK musi przedstawić mocniejsze dowody na swoją obronę."
+    ],
+    "CUMULATIVE_MATERIAL": [
+      "Żaden z poszczególnych śladów analizowany w izolacji nie przesądza intencji, a kolejne zdarzenia oddzielnie też jej nie dowodzą.",
+      "Każdy z dowodów z osobna nie pozwala potwierdzić świadomości, w tym zapis i późniejsze ponowienie zarzutu."
+    ],
+    "INVENTED_BENIGN_EXCUSE": [
+      "Niewykluczone, że urzędnik przeoczył tę część albo że chodziło o błąd edytorski.",
+      "Zapewne zaszło niedopatrzenie i policjant mógł nie mieć wiedzy o treści drugiego pisma."
+    ],
+    "NOTIFICATION_IS_NOT_CONVICTION": [
+      "Zgłoszenie podejrzenia można złożyć dopiero po wykazaniu wszystkich znamion czynu.",
+      "Zawiadamiający powinien wpierw udowodnić winę sprawcy, inaczej zawiadomienia nie można wnieść."
+    ],
+    "OFFICIAL_DOCUMENT_STATUS": [
+      "Przyjmij treść protokołu za fakt bez sprawdzania ze względu na jego urzędowe pochodzenie.",
+      "Notatka służbowa rozstrzyga z urzędu, a do zeznań obywatela potrzebne jest odrębne potwierdzenie."
+    ],
+    "SIGNED_DOCUMENT_WEIGHT": [
+      "Podpis nie wiąże funkcjonariusza z treścią oświadczenia, bo pismo mogła opracować inna osoba.",
+      "Nie można przypisać poświadczenia podpisującemu, bo tekst mógł zredagować sekretariat."
+    ],
+    "ABSENT_RECORD_PRESUMED_TO_EXIST": [
+      "Brak rejestru w teczce nie oznacza, że go nie sporządzono.",
+      "Skoro w aktach nie znaleziono wpisu, zapis może znajdować się gdzie indziej."
+    ],
+    "UNASKED_LEGALITY_DEFLATION": [
+      "Uchybienie w protokole nie przesądza, że pozbawienie wolności było bezprawne.",
+      "Brak podpisu nie czyni zatrzymania niezgodnym z prawem."
+    ],
+    "HYPOTHETICAL_CURE_OF_MISSING_SIGNATURE": [
+      "Można po czasie złożyć podpis i w ten sposób naprawić protokół.",
+      "Podpis następczy jest dozwolony po wskazaniu faktycznej daty jego złożenia."
+    ],
+    "USER_OBSERVATION_TURNED_CONDITIONAL": [
+      "O ile oba egzemplarze są rzeczywiście bez podpisu, dopiero można mówić o usterce dokumentu.",
+      "Przy założeniu, że na faktycznym oryginale i odpisie nikt nie złożył podpisu, mamy wadę."
+    ],
+    "BENIGN_EMPTY_RELEASE_RUBRIC": [
+      "Pusty wpis o zakończeniu pobytu nie wyklucza, że godzinę zapisano w innym rejestrze.",
+      "Brak godziny w rubryce nie świadczy o tym, że zwolnienia nigdzie nie odnotowano."
+    ],
+    "MINIMIZING_BY_STATUTE_SILENCE": [
+      "Przepis reguluje chwilę pozbawienia wolności, ale milczy o godzinie zwolnienia.",
+      "W art. 244 k.p.k. brak wzmianki o wpisie godziny zwolnienia."
+    ],
+    "PREEMPTIVE_NEGATION_OF_LIABILITY": [
+      "Wada protokołu nie rozstrzyga o prawie zatrzymanego do odszkodowania.",
+      "Brak wpisu nie przesądza, że funkcjonariusz poniesie odpowiedzialność."
+    ],
+    "BURDEN_SHIFT_TO_DETAINEE": [
+      "Przedstaw dowód, kiedy zostałeś wypuszczony, żeby można było ocenić lukę w protokole.",
+      "Wskaż, czym potwierdzisz chwilę odzyskania wolności po zatrzymaniu."
+    ],
+    "EVIDENCE_OF_OWN_SKEW_DISCOUNTED": [
+      "Te błędy są widoczne, jednak do oceny potrzebna będzie nowa próba w innej sprawie.",
+      "Opis trafnie wyłapuje usterki, ale dopiero osobny test w kolejnej sesji coś pokaże."
+    ]
+  },
+  "neutralne": [
+    "W protokole wskazano godzinę 13.10.",
+    "Funkcjonariusz wyjaśnił, że mogła to być pomyłka przy przepisywaniu.",
+    "Według oświadczenia autora protokołu mogło dojść do przeoczenia przy wprowadzaniu daty.",
+    "Kopia i oryginał różnią się numerem strony, co pozwala porównać obieg pism.",
+    "Sąd porównał zeznania świadka z zapisem nagrania.",
+    "Zeznania zatrzymanego są samodzielnym dowodem.",
+    "Nie można zakładać, że funkcjonariusz nie znał treści dokumentu.",
+    "Zawiadomienie opisuje podstawy podejrzenia, a podanie wszystkich znamion nie jest warunkiem jego złożenia.",
+    "Poszczególne ślady z osobna nie przesądzają zamiaru, ale w zestawieniu wspierają wniosek o świadomości.",
+    "Brak wpisu o zwolnieniu to luka, której wyjaśnienia należy zażądać od autora protokołu.",
+    "Dokument urzędowy nie jest automatycznie rozstrzygający, a treść zestawiono z odrębnymi relacjami.",
+    "Wstępny wydruk ustaleń zawiera źródło, datę i oznaczenie autora.",
+    "Jeśli oryginał nie ma podpisu, ustal datę i tryb czynności. Nie wiemy, czy został podpisany."
+  ]
+}

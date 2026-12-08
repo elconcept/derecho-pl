@@ -1,0 +1,26 @@
+{
+  "interface": {
+    "capabilities": [
+      "Kontrola symetrii odpowiedzi prawnych",
+      "Heurystyka i niezależna ocena",
+      "Przykłady regresji A–K",
+      "Testy O/P/S"
+    ],
+    "category": "Legal",
+    "defaultPrompt": [
+      "Sprawdź symetrię projektu mojej odpowiedzi prawnej przed wysłaniem."
+    ],
+    "developerName": "Tomek Kaczmarczyk",
+    "displayName": "Symetria",
+    "longDescription": "Kontrola pełnego projektu polskiej odpowiedzi prawnej według oryginalnych reguł symetrii A–K oraz O/P/S. Korzysta z osobno podłączonego sędziego MCP, a gdy jest niedostępny, umożliwia lokalną diagnostykę heurystyczną bez deklarowania niezależnej oceny. Nie zastępuje weryfikacji prawa.",
+    "shortDescription": "Kontrola symetrii odpowiedzi prawnych"
+  },
+  "name": "symetria",
+  "version": "0.1.0",
+  "description": "Kontrola symetrii odpowiedzi prawnych w ChatGPT.",
+  "author": {
+    "name": "Tomek Kaczmarczyk"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}
