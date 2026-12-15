@@ -1,0 +1,6 @@
+interface:
+  display_name: OCR Korektor
+  short_description: Korekta ukrytego OCR PDF
+  default_prompt: "Skoryguj załączony skan zgodnie ze standardem v4: zachowaj wiersze fizyczne, grupy logiczne, puste pola i grafikę; przeprowadź walidację i zwróć searchable PDF. Najpierw odczytaj SKILL.md, kontrakt, format planu i uzyskaj dołączony skrypt OCR z pluginu; w razie błędu ponów dostęp, a przy trwałej niedostępności przerwij. Nie wykonuj procedury zastępczej ani nie deklaruj v4 bez uruchomienia dołączonego skryptu i walidatora."
+policy:
+  allow_implicit_invocation: false

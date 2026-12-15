@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ocr-korektor",
+  "version": "1.1.0",
+  "description": "Rekonstrukcja ukrytej warstwy OCR skanów PDF: fizyczne wiersze, zwarte grupy semantyczne, kolejność czytania, niewypełnione pola, opisy Alt, Markdown i walidacja ekstrakcji bez zmiany obrazu.",
+  "keywords": [
+    "OCR",
+    "PDF",
+    "searchable PDF",
+    "BBox",
+    "Markdown"
+  ],
+  "author": {
+    "name": "Tomek Kaczmarczyk"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "OCR Korektor",
+        "shortDescription": "Korekta ukrytej warstwy OCR",
+        "longDescription": "Przebudowuje warstwę OCR skanów PDF według uzgodnionego standardu v4: osobny BBox fizycznego wiersza, nadrzędne grupy semantyczne, logiczny odczyt, znaczniki pustych pól, opisy Alt, Markdown. Wykorzystuje skrypt rekonstrukcji i wielosilnikową walidację, pozostawiając grafikę i oryginał bez zmian.",
+        "developerName": "Tomek Kaczmarczyk",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": "Przeanalizuj załączony PDF i przygotuj korektę ukrytej warstwy OCR według standardu v4. Pokaż grupy logiczne i kolejność do zatwierdzenia, następnie zwróć zweryfikowany searchable PDF oraz Markdown. Najpierw odczytaj SKILL.md, kontrakt, format planu i uzyskaj dołączony skrypt OCR z pluginu; w razie błędu ponów dostęp, a przy trwałej niedostępności przerwij. Nie wykonuj procedury zastępczej ani nie deklaruj v4 bez uruchomienia dołączonego skryptu i walidatora.",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

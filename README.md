@@ -7,6 +7,7 @@ Marketplace pluginów do pracy prawnej i konwersji dokumentów w ChatGPT i Codex
 | Plugin | Wersja | Zakres |
 |---|---|---|
 | [ocr-konwerter](plugins/ocr-konwerter) | 0.3.2 | Odczyt wizualny PDF i obrazów, przeszukiwalny PDF, Markdown, JSON z geometrią źródła, LOG i oryginał |
+| [OCR Korektor](plugins/ocr-korektor) | 1.1.0 | Korekta ukrytej warstwy OCR skanów PDF bez zmiany obrazu; fizyczne BBox wierszy, grupy semantyczne, pola, skreślenia, Alt, Markdown i walidacja ekstrakcji |
 | [Zawiadomienie o przestępstwie](plugins/zawiadomienie-o-przestepstwie) | 1.0.0 | Relacja pokrzywdzonego i zawiadomienie; relacje w repo `elconcept/legal` |
 | [Fundament weryfikacyjny](plugins/fundament-weryfikacyjny) | 0.2.5 | Ocena i weryfikacja pracy prawnej, subsumpcja, humanizer, adeu-docx i [recenzja Marko](plugins/fundament-weryfikacyjny/skills/marko-recenzent/SKILL.md) |
 | [Pisma procesowe](plugins/pisma-procesowe) | 0.1.1 | Pozew, zażalenie, humanizer i redline DOCX |
@@ -25,6 +26,7 @@ Po imporcie udostępnij pluginy; dla `ocr-konwerter` połącz Google Drive. [Dok
 ```sh
 codex plugin marketplace add elconcept/derecho-pl --ref main
 codex plugin add ocr-konwerter@derecho-pl
+codex plugin add ocr-korektor@derecho-pl
 codex plugin add zawiadomienie-o-przestepstwie@derecho-pl
 codex plugin add fundament-weryfikacyjny@derecho-pl
 codex plugin add pisma-procesowe@derecho-pl
