@@ -13,7 +13,7 @@
     "composerIcon": "./assets/icon.png"
   },
   "name": "ocr-korektor",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Rekonstrukcja ukrytej warstwy OCR skanów PDF: fizyczne wiersze, zwarte grupy semantyczne, kolejność czytania, niewypełnione pola, opisy Alt, Markdown i walidacja ekstrakcji bez zmiany obrazu.",
   "author": {
     "name": "Tomek Kaczmarczyk"

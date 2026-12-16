@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.1.2
+
+- Uwzględnia tryb renderowania tekstu ustawiany przez `Tr` poza `BT/ET`, z zachowaniem przywracania stanu przez `q/Q`. Usunięcie tekstu nadal wymaga trybu 3 dla każdej instrukcji rysującej tekst. Nieprawidłowa wartość trybu i inne operatory tekstowe występujące poza `BT/ET` nadal blokują przepisanie.
+- Odrzucenie operatora zawiera numer strony i nazwę instrukcji. Bez zmian w kontroli obrazu, ekstrakcji i dokumentów interaktywnych lub podpisanych.
+
 ## 1.1.1
 
 - Zachowuje operatory koloru urządzenia `g/G`, `rg/RG` i `k/K` występujące wewnątrz `BT/ET` starego niewidocznego OCR. Kolor jest stanem grafiki i może obowiązywać także po `ET`; operatorów nie usuwamy. Pozostałe nieobsługiwane operatory nadal blokują przepisanie.

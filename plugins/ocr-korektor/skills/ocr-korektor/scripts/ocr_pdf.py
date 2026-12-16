@@ -273,8 +273,16 @@ def strip_ocr(doc,page):
             require(not inside,'Nested text objects');inside=True;continue
         if op==b'ET':
             require(inside,'Unbalanced text object');inside=False;continue
+        where=f'Page {page.number+1}, operator {op.decode("ascii","backslashreplace")}'
+        if op==b'Tr':
+            # Rendering mode is text graphics state (including before BT and
+            # after ET), saved and restored by q/Q. It does not paint itself.
+            require(len(operands)==1 and isinstance(operands[0],int)
+                    and not isinstance(operands[0],bool) and 0<=operands[0]<=7,
+                    f'{where}: invalid text rendering mode; refusing rewrite')
+            tr=int(operands[0])
+            continue
         if inside:
-            where=f'Page {page.number+1}, operator {op.decode("ascii","backslashreplace")}'
             if op in DEVICE_COLOR_OPS:
                 require(len(operands)==DEVICE_COLOR_OPS[op] and all(
                     isinstance(n,(int,float)) and not isinstance(n,bool) for n in operands),
@@ -282,12 +290,11 @@ def strip_ocr(doc,page):
                 out.append((operands,op))
                 continue
             require(op in TEXT_OPS,f'{where}: unsupported operation inside BT/ET; refusing rewrite')
-            if op==b'Tr': tr=int(operands[0])
             if op in {b'Tj',b'TJ',b"'",b'"'}: require(tr==3,f'{where}: only invisible mode 3 text can be removed')
             continue
         if op==b'q': qstack.append(tr)
         elif op==b'Q': require(qstack,'Unbalanced graphics state');tr=qstack.pop()
-        require(op not in TEXT_OPS,'Text operator outside BT/ET: refusing rewrite')
+        require(op not in TEXT_OPS,f'{where}: unexpected text operator outside BT/ET; refusing rewrite')
         out.append((operands,op))
     require(not inside and not qstack and marks==0,'Unbalanced content stream')
     cs.operations=out

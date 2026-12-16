@@ -128,6 +128,42 @@ class Semantics(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,r'Page 1, operator Tj: only invisible'):
                 o.strip_ocr(doc,doc[0])
 
+    def test_render_mode_can_be_set_before_bt(self):
+        source=self.source_with_old_ocr('tr-outside.pdf',
+            b'q 3 Tr BT /helv 10 Tf 20 20 Td (Obsolete) Tj ET Q')
+        r=self.root/'tr-outside';r.mkdir()
+        plan=copy.deepcopy(self.plan);plan['source_sha256']=o.sha(source)
+        o.dump(r/'plan.json',plan)
+        result=subprocess.run([sys.executable,str(Path(o.__file__).resolve()),'build',
+            str(source),'--plan',str(r/'plan.json'),'--work',str(r/'work'),
+            '--output',str(r/'result.pdf')],capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertTrue(json.loads((r/'work/validation.json').read_text())['pass'])
+        with fitz.open(r/'result.pdf') as doc:
+            self.assertNotIn('Obsolete',doc[0].get_text())
+        self.assertEqual(o.sha(source),plan['source_sha256'])
+
+    def test_render_mode_restored_by_Q(self):
+        source=self.source_with_old_ocr('tr-restored.pdf',
+            b'q 3 Tr BT /helv 10 Tf 20 20 Td (Hidden) Tj ET Q '
+            b'BT /helv 10 Tf 20 35 Td (Visible) Tj ET')
+        with fitz.open(source) as doc:
+            with self.assertRaisesRegex(ValueError,'visible or nonstandard'):
+                o.source_preflight(doc)
+            with self.assertRaisesRegex(ValueError,r'Page 1, operator Tj: only invisible'):
+                o.strip_ocr(doc,doc[0])
+
+    def test_invalid_mode_and_text_show_outside_bt_rejected(self):
+        for i,(ops,err) in enumerate((
+            (b'3.5 Tr BT /helv 10 Tf (X) Tj ET','invalid text rendering mode'),
+            (b'3 Tr (X) Tj','unexpected text operator outside BT/ET'),
+        )):
+            with self.subTest(err=err):
+                source=self.source_with_old_ocr(f'bad-tr-{i}.pdf',ops)
+                with fitz.open(source) as doc:
+                    with self.assertRaisesRegex(ValueError,err):
+                        o.strip_ocr(doc,doc[0])
+
     def test_pdfminer_diagnostic_classifies_not_rewrites(self):
         for got,kind in [
             ('A\nB\nC','group_separators'),
