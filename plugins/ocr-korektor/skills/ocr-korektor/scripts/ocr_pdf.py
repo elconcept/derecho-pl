@@ -30,6 +30,9 @@ OCR_TAG = re.compile(r'\[(?:pieczątka|grafika|podpis|parafa|odreczny|odręczny|
 EMPTY_MARK = re.compile(r'(?<!\.)\.\.(?!\.)')
 UNKNOWN_MARK = re.compile(r'(?<!\?)\?\?(?!\?)')
 TEXT_OPS = {b'Tc', b'Tw', b'Tz', b'TL', b'Tf', b'Tr', b'Ts', b'Td', b'TD', b'Tm', b'T*', b'Tj', b'TJ', b"'", b'"'}
+# Device colour is graphics state, not text state. It is legal in BT/ET
+# and can affect artwork painted *after* ET, so preserve it in stream order.
+DEVICE_COLOR_OPS = {b'g': 1, b'G': 1, b'rg': 3, b'RG': 3, b'k': 4, b'K': 4}
 
 
 def require(ok, message):
@@ -271,9 +274,16 @@ def strip_ocr(doc,page):
         if op==b'ET':
             require(inside,'Unbalanced text object');inside=False;continue
         if inside:
-            require(op in TEXT_OPS,'Non-text operation inside text object: refusing rewrite')
+            where=f'Page {page.number+1}, operator {op.decode("ascii","backslashreplace")}'
+            if op in DEVICE_COLOR_OPS:
+                require(len(operands)==DEVICE_COLOR_OPS[op] and all(
+                    isinstance(n,(int,float)) and not isinstance(n,bool) for n in operands),
+                    f'{where}: malformed device colour')
+                out.append((operands,op))
+                continue
+            require(op in TEXT_OPS,f'{where}: unsupported operation inside BT/ET; refusing rewrite')
             if op==b'Tr': tr=int(operands[0])
-            if op in {b'Tj',b'TJ',b"'",b'"'}: require(tr==3,'Only invisible mode 3 text can be removed')
+            if op in {b'Tj',b'TJ',b"'",b'"'}: require(tr==3,f'{where}: only invisible mode 3 text can be removed')
             continue
         if op==b'q': qstack.append(tr)
         elif op==b'Q': require(qstack,'Unbalanced graphics state');tr=qstack.pop()
@@ -402,6 +412,22 @@ def compare_lines(s):
     return [l for l in s.replace('\r\n','\n').replace('\r','\n').splitlines() if l.strip()]
 
 
+def pdfminer_group_mismatch(expected, actual):
+    # Diagnostic only. Do not repair or reclassify the failed extraction as PASS.
+    exp=expected.splitlines()
+    got=actual.splitlines()
+    first=next((i for i,(a,b) in enumerate(zip(exp,got),1) if a!=b),min(len(exp),len(got))+1)
+    if compare_lines(expected)==compare_lines(actual):
+        kind='group_separators'
+    elif tokens(expected)==tokens(actual):
+        kind='line_breaks_or_whitespace'
+    elif sorted(tokens(expected))==sorted(tokens(actual)):
+        kind='reading_order'
+    else:
+        kind='text_or_tokenization'
+    return {'mismatch':kind,'first_differing_line':first,'expected_lines':len(exp),'actual_lines':len(got)}
+
+
 def pix_equal(a,b):
     return (a.width,a.height,a.n,a.samples)==(b.width,b.height,b.n,b.samples)
 
@@ -488,7 +514,8 @@ def validate(source,target,plan,work):
         if native_pages is not None:
             (raw_dir/f'p{idx:04d}-native.txt').write_text(native_pages[i]+'\n',encoding='utf-8')
             add('native_exact_groups',native_pages[i]==exp,page=idx)
-        add('pdfminer_exact_groups',mineral==exp,page=idx)
+        add('pdfminer_exact_groups',mineral==exp,page=idx,
+            **(pdfminer_group_mismatch(exp,mineral) if mineral!=exp else {}))
         add('pymupdf_physical_lines',compare_lines(mup)==compare_lines(exp),page=idx)
         add('pdfium_token_order',tokens(ium)==tokens(exp),page=idx)
         add('all_text_invisible',all(s['type']==3 for s in b[i].get_texttrace()),page=idx)

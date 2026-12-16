@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 1.1.1
+
+- Zachowuje operatory koloru urządzenia `g/G`, `rg/RG` i `k/K` występujące wewnątrz `BT/ET` starego niewidocznego OCR. Kolor jest stanem grafiki i może obowiązywać także po `ET`; operatorów nie usuwamy. Pozostałe nieobsługiwane operatory nadal blokują przepisanie.
+- Raport niezgodności PDFMiner rozróżnia separatory grup, łamanie wierszy/białe znaki, kolejność i tekst/tokenizację oraz podaje pierwszą różniącą się linię. Niezgodność nadal blokuje wynik; porównanie obrazów, renderów i ekstrakcji nie jest poluzowane.
+- Testy regresji obejmują dziedziczenie koloru przez grafikę, odmowę dla widocznego tekstu i innych operatorów oraz niezmienioną bramkę PDFMiner.
+
 ## 1.1.0
 
 Wprowadzono osiem zatwierdzonych zmian; zachowano tożsamość pluginu, zakres działania, dotychczasowy silnik i warunki integralności obrazu.

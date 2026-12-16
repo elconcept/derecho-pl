@@ -83,10 +83,67 @@ class Semantics(unittest.TestCase):
         self.assertNotIn('wariant pierwszy',fitz.open(r/'result.pdf')[0].get_text())
         rr=PdfReader(r/'result.pdf');grp=rr.trailer['/Root']['/StructTreeRoot']['/K'][0].get_object()['/K'][0].get_object();self.assertNotIn('/ActualText',grp)
         fig=[c.get_object() for c in grp['/K'] if c.get_object()['/S']=='/Figure'];self.assertEqual(len(fig),2);self.assertEqual(fig[0]['/Alt'],'[skreślono] wariant pierwszy');self.assertNotIn('/ActualText',fig[0]);self.assertEqual(fig[1]['/ActualText'],'Jan Nowak')
+    def source_with_old_ocr(self,name,ops):
+        path=self.root/name
+        with fitz.open(self.source) as doc:
+            page=doc[0];page.insert_font(fontname='helv')
+            x=doc.get_new_xref();doc.update_object(x,'<< >>')
+            graphic=b'\n'.join(doc.xref_stream(x) for x in page.get_contents())
+            doc.update_stream(x,graphic+b'\n'+ops+b'\n');page.set_contents(x)
+            doc.save(path)
+        return path
+
+    def test_device_color_in_old_ocr_build(self):
+        # The path after ET inherits colour set inside BT. Dropping colours would
+        # change visible artwork even though the old text itself is invisible.
+        source=self.source_with_old_ocr('color.pdf',
+            b'q 0 g 0 G BT /helv 10 Tf 3 Tr 20 20 Td '
+            b'0.45 g 0.6 G 0 0 0 0.2 k 0 0 0 0.9 K '
+            b'1 0 0 rg 0 0 1 RG (Obsolete) Tj ET 10 10 15 15 re B Q')
+        r=self.root/'color';r.mkdir()
+        plan=copy.deepcopy(self.plan);plan['source_sha256']=o.sha(source)
+        o.dump(r/'plan.json',plan)
+        result=subprocess.run([sys.executable,str(Path(o.__file__).resolve()),'build',
+            str(source),'--plan',str(r/'plan.json'),'--work',str(r/'work'),
+            '--output',str(r/'result.pdf')],capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertTrue(json.loads((r/'work/validation.json').read_text())['pass'])
+        with fitz.open(r/'result.pdf') as doc:
+            self.assertNotIn('Obsolete',doc[0].get_text())
+        self.assertEqual(o.sha(source),plan['source_sha256'])
+
+    def test_other_graphics_inside_text_still_rejected(self):
+        source=self.source_with_old_ocr('unsupported.pdf',
+            b'BT /helv 10 Tf 3 Tr 20 20 Td 1 0 0 1 1 1 cm (Old) Tj ET')
+        with fitz.open(source) as doc:
+            with self.assertRaisesRegex(ValueError,r'Page 1, operator cm: unsupported'):
+                o.strip_ocr(doc,doc[0])
+
+    def test_color_does_not_allow_visible_text(self):
+        source=self.source_with_old_ocr('visible.pdf',
+            b'BT /helv 10 Tf 0 Tr 0 g 20 20 Td (Visible) Tj ET')
+        with fitz.open(source) as doc:
+            with self.assertRaisesRegex(ValueError,'visible or nonstandard'):
+                o.source_preflight(doc)
+            with self.assertRaisesRegex(ValueError,r'Page 1, operator Tj: only invisible'):
+                o.strip_ocr(doc,doc[0])
+
+    def test_pdfminer_diagnostic_classifies_not_rewrites(self):
+        for got,kind in [
+            ('A\nB\nC','group_separators'),
+            ('A B\n\nC','line_breaks_or_whitespace'),
+            ('B\nA\n\nC','reading_order'),
+            ('D\nB\n\nC','text_or_tokenization'),
+        ]:
+            with self.subTest(kind=kind):
+                detail=o.pdfminer_group_mismatch('A\nB\n\nC',got)
+                self.assertEqual(detail['mismatch'],kind)
+                self.assertGreaterEqual(detail['first_differing_line'],1)
+
     def test_fail_closed_on_geometry_conflict(self):
         r=self.root/'conflict';r.mkdir();p=copy.deepcopy(self.plan);g=p['pages'][0]['groups'][0];g['figures']=[];g['bbox']=[30,40,360,400];g['fields']=[];g['lines']=[{'text':'Pierwszy wiersz','bbox':[35,50,135,63]},{'text':'Drugi wiersz','bbox':[35,300,135,313]}]
         o.dump(r/'plan.json',p);result=subprocess.run([sys.executable,str(Path(o.__file__).resolve()),'build',str(self.source),'--plan',str(r/'plan.json'),'--work',str(r/'work'),'--output',str(r/'result.pdf'),'--md',str(r/'result.md')],capture_output=True,text=True)
-        self.assertEqual(result.returncode,2,result.stdout+result.stderr);self.assertFalse((r/'result.pdf').exists());self.assertFalse((r/'result.md').exists());report=json.loads((r/'work/validation.json').read_text());self.assertFalse(report['pass']);self.assertTrue(any(c['check']=='native_exact_groups' and c['pass'] for c in report['checks']));self.assertTrue(any(c['check']=='pdfminer_exact_groups' and not c['pass'] for c in report['checks']))
+        self.assertEqual(result.returncode,2,result.stdout+result.stderr);self.assertFalse((r/'result.pdf').exists());self.assertFalse((r/'result.md').exists());report=json.loads((r/'work/validation.json').read_text());self.assertFalse(report['pass']);self.assertTrue(any(c['check']=='native_exact_groups' and c['pass'] for c in report['checks']));self.assertTrue(any(c['check']=='pdfminer_exact_groups' and not c['pass'] and c['mismatch']=='group_separators' and c['first_differing_line']==2 for c in report['checks']))
 
 
 if __name__=='__main__':unittest.main(verbosity=2)
