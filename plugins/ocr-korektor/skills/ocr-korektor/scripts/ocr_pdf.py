@@ -7,6 +7,7 @@ Requires PyMuPDF, pypdf, pdfminer.six, pypdfium2, Pillow; Poppler is recommended
 import argparse
 import hashlib
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -17,7 +18,7 @@ from pathlib import Path
 import fitz
 from PIL import Image, ImageDraw
 from pypdf import PdfReader
-from pypdf.generic import ContentStream, DecodedStreamObject
+from pypdf.generic import ContentStream, DecodedStreamObject, NameObject
 from pdfminer.high_level import extract_text
 import pypdfium2 as pdfium
 
@@ -30,9 +31,10 @@ OCR_TAG = re.compile(r'\[(?:pieczątka|grafika|podpis|parafa|odreczny|odręczny|
 EMPTY_MARK = re.compile(r'(?<!\.)\.\.(?!\.)')
 UNKNOWN_MARK = re.compile(r'(?<!\?)\?\?(?!\?)')
 TEXT_OPS = {b'Tc', b'Tw', b'Tz', b'TL', b'Tf', b'Tr', b'Ts', b'Td', b'TD', b'Tm', b'T*', b'Tj', b'TJ', b"'", b'"'}
-# Device colour is graphics state, not text state. It is legal in BT/ET
-# and can affect artwork painted *after* ET, so preserve it in stream order.
-DEVICE_COLOR_OPS = {b'g': 1, b'G': 1, b'rg': 3, b'RG': 3, b'k': 4, b'K': 4}
+# These nonpainting graphics-state operations may appear in OCR text
+# objects. They can affect artwork painted *after* ET: preserve stream order.
+GRAPHIC_STATE_OPS = {b'g': 1, b'G': 1, b'rg': 3, b'RG': 3, b'k': 4, b'K': 4,
+                     b'cm': 6, b'w': 1, b'M': 1}
 
 
 def require(ok, message):
@@ -253,6 +255,10 @@ def source_preflight(doc):
             require(not any(op in {b'BT', b'BDC',b'BMC',b'EMC'} for _,op in cs.operations),f'Page {page.number+1}: text or marked content inside Form XObject requires separate handling')
 
 
+def finite_number(n):
+    return isinstance(n,(int,float)) and not isinstance(n,bool) and math.isfinite(n)
+
+
 def strip_ocr(doc,page):
     """Remove only nonpainting OCR and old page-level semantic tags, preserving other operations.
     The preflight and exact before/after raster comparison are mandatory.
@@ -282,11 +288,17 @@ def strip_ocr(doc,page):
                     f'{where}: invalid text rendering mode; refusing rewrite')
             tr=int(operands[0])
             continue
+        if op==b'Tf':
+            # A font selection does not paint or affect the image layer.
+            require(len(operands)==2 and isinstance(operands[0],NameObject)
+                    and finite_number(operands[1]),f'{where}: invalid font selection')
+            continue
         if inside:
-            if op in DEVICE_COLOR_OPS:
-                require(len(operands)==DEVICE_COLOR_OPS[op] and all(
-                    isinstance(n,(int,float)) and not isinstance(n,bool) for n in operands),
-                    f'{where}: malformed device colour')
+            if op in GRAPHIC_STATE_OPS:
+                require(len(operands)==GRAPHIC_STATE_OPS[op] and all(map(finite_number,operands)),
+                    f'{where}: invalid graphics-state operands')
+                if op in {b'w',b'M'}:
+                    require(operands[0]>=(1 if op==b'M' else 0),f'{where}: invalid line parameter')
                 out.append((operands,op))
                 continue
             require(op in TEXT_OPS,f'{where}: unsupported operation inside BT/ET; refusing rewrite')

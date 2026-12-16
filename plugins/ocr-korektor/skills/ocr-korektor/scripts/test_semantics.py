@@ -114,9 +114,9 @@ class Semantics(unittest.TestCase):
 
     def test_other_graphics_inside_text_still_rejected(self):
         source=self.source_with_old_ocr('unsupported.pdf',
-            b'BT /helv 10 Tf 3 Tr 20 20 Td 1 0 0 1 1 1 cm (Old) Tj ET')
+            b'BT /helv 10 Tf 3 Tr 20 20 Td 10 10 2 2 re (Old) Tj ET')
         with fitz.open(source) as doc:
-            with self.assertRaisesRegex(ValueError,r'Page 1, operator cm: unsupported'):
+            with self.assertRaisesRegex(ValueError,r'Page 1, operator re: unsupported'):
                 o.strip_ocr(doc,doc[0])
 
     def test_color_does_not_allow_visible_text(self):
@@ -160,6 +160,37 @@ class Semantics(unittest.TestCase):
         )):
             with self.subTest(err=err):
                 source=self.source_with_old_ocr(f'bad-tr-{i}.pdf',ops)
+                with fitz.open(source) as doc:
+                    with self.assertRaisesRegex(ValueError,err):
+                        o.strip_ocr(doc,doc[0])
+
+    def test_transform_line_state_and_font_can_be_preserved(self):
+        # The path after ET must still use the translated geometry, width,
+        # and miter limit even though the old text and its font are removed.
+        source=self.source_with_old_ocr('state.pdf',
+            b'q /helv 10 Tf 3 Tr BT 0 0 Td 1 0 0 1 8 12 cm 3 w 1.4 M '
+            b'(Obsolete) Tj ET 10 10 m 16 32 l 23 10 l S Q')
+        r=self.root/'state';r.mkdir()
+        plan=copy.deepcopy(self.plan);plan['source_sha256']=o.sha(source)
+        o.dump(r/'plan.json',plan)
+        result=subprocess.run([sys.executable,str(Path(o.__file__).resolve()),'build',
+            str(source),'--plan',str(r/'plan.json'),'--work',str(r/'work'),
+            '--output',str(r/'result.pdf')],capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertTrue(json.loads((r/'work/validation.json').read_text())['pass'])
+        with fitz.open(r/'result.pdf') as doc:
+            self.assertNotIn('Obsolete',doc[0].get_text())
+        self.assertEqual(o.sha(source),plan['source_sha256'])
+
+    def test_malformed_font_and_line_state_rejected(self):
+        for i,(ops,err) in enumerate((
+            (b'(not a name) 10 Tf','invalid font selection'),
+            (b'BT 1 2 cm ET','invalid graphics-state operands'),
+            (b'BT -1 w ET','invalid line parameter'),
+            (b'BT .5 M ET','invalid line parameter'),
+        )):
+            with self.subTest(err=err):
+                source=self.source_with_old_ocr(f'bad-state-{i}.pdf',ops)
                 with fitz.open(source) as doc:
                     with self.assertRaisesRegex(ValueError,err):
                         o.strip_ocr(doc,doc[0])

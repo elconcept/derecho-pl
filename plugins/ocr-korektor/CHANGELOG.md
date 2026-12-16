@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.1.3
+
+- Zachowuje niepaintujące operatory `cm`, `w` i `M` wewnątrz `BT/ET`, w ich oryginalnym porządku, tak aby grafika po tekście odziedziczyła te same ustawienia. Waliduje typ, liczbę i wartości operandów.
+- Uwzględnia poprawne ustawienie fontu `Tf` poza `BT/ET`; nadal usuwa wyłącznie warstwę tekstową bez efektów widocznych. Operatory rysujące, nieobsługiwany stan grafiki i tekst inny niż tryb 3 pozostają podstawą odmowy.
+
 ## 1.1.2
 
 - Uwzględnia tryb renderowania tekstu ustawiany przez `Tr` poza `BT/ET`, z zachowaniem przywracania stanu przez `q/Q`. Usunięcie tekstu nadal wymaga trybu 3 dla każdej instrukcji rysującej tekst. Nieprawidłowa wartość trybu i inne operatory tekstowe występujące poza `BT/ET` nadal blokują przepisanie.
